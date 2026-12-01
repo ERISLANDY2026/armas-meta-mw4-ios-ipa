@@ -1,1 +1,262 @@
-{"source":"CODMunity (estadísticas y tasa de elección reales) — ranking actualizado el 24/11/2026; clases de Warzone capturadas el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.","source_url":"https://codmunity.gg/weapons/mw4/tier-list","updated_at":"2026-12-01","version":1,"weapons":[{"attachments":[{"fit":"aproximado","icon":"icons/locus_px3_canted_mw4_icon.webp","name":"Locus PX3 Canted","type":"Optic","type_es":"Mira"},{"fit":"aproximado","icon":"icons/fss_is300_mw4_icon.webp","name":"FSS IS300","type":"Muzzle","type_es":"Boca de cañón"},{"fit":"aproximado","icon":"icons/io_556_tac_18_mw4_icon.webp","name":"IO-556 Tac 18\"","type":"Barrel","type_es":"Cañón"},{"fit":"aproximado","icon":"icons/fss_fireline_grip_mw4_icon.webp","name":"FSS Fireline Grip","type":"Underbarrel","type_es":"Acople inferior"},{"fit":"aproximado","icon":"icons/60_round_mag_mw4_icon_v2.webp","name":"60 Round Mag","type":"Magazine","type_es":"Cargador"}],"build_code":"A02-2TKF8-24ZCN-11","id":"osprey","image":"img/osprey.png","model":"models/osprey.glb","model_note":"Modelo 3D recreado de su contraparte real (fusil de asalto moderno tipo SCAR-L), con la clase meta montada. Aproximado, no es el modelo del juego.","name":"Cronen Osprey","pick_rate":"12.4%","role":"Largo alcance","section":"ar"},{"attachments":[{"fit":"aproximado","icon":"icons/locus_px3_canted_mw4_icon.webp","name":"Locus PX3 Canted","type":"Optic","type_es":"Mira"},{"fit":"aproximado","icon":"icons/fss_is300_mw4_icon.webp","name":"FSS IS300","type":"Muzzle","type_es":"Boca de cañón"},{"fit":"aproximado","icon":"icons/mugi_seungri_0p_609mm_mw4_icon.webp","name":"Mugi Seungri-0P 609mm","type":"Barrel","type_es":"Cañón"},{"fit":"aproximado","icon":"icons/40_round_mag_hyeon_burst_mw4_icon.webp","name":"40 Round Mag","type":"Magazine","type_es":"Cargador"},{"fit":"interno","icon":"icons/ammunition_mw4_icon.webp","name":"6.8x43mm High Velocity","type":"Ammunition","type_es":"Munición"},{"fit":"interno","icon":"icons/hyeon_auto_mw4_icon.webp","name":"Hyeon Auto","type":"Apex","type_es":"Ápex"}],"build_code":"A09-3KBRP-XM6IH-6911","id":"hyeon","image":"img/hyeon.png","model":"models/hyeon.glb","model_note":"Modelo 3D recreado de su contraparte real (fusil bullpup tipo AUG), con la clase meta montada. Aproximado, no es el modelo del juego.","name":"Hyeon Burst","pick_rate":"2.1%","role":"Largo alcance","section":"ar"},{"attachments":[{"fit":"aproximado","icon":"icons/zlr_type_c_mw4_icon.webp","name":"ZLR Type C","type":"Optic","type_es":"Mira"},{"fit":"aproximado","icon":"icons/xrk_mil_tac_suppressor_mw4_icon.webp","name":"XRK Mil-Tac Suppressor","type":"Muzzle","type_es":"Boca de cañón"},{"fit":"aproximado","icon":"icons/hurricane_grip_mw4_icon.webp","name":"Hurricane Grip","type":"Underbarrel","type_es":"Acople inferior"},{"fit":"aproximado","icon":"icons/hurricane_stock_mw4_icon.webp","name":"Hurricane Stock","type":"Stock","type_es":"Culata"},{"fit":"aproximado","icon":"icons/sa_laz_500_mw4_icon.webp","name":"SA Laz-500","type":"Laser","type_es":"Láser"},{"fit":"interno","icon":"icons/m4_hurricane_mw4_icon.webp","name":"M4 Hurricane","type":"Apex","type_es":"Ápex"}],"build_code":"A05-B1GMX-4IEU1-1","id":"m4","image":"img/m4.png","model":"models/m4.glb","model_note":"Modelo 3D de su contraparte real exacta (M4A1), con la clase meta montada. Recreación, no es el modelo del juego.","name":"M4","pick_rate":"1.1%","role":"Apoyo de francotirador","section":"ar"},{"attachments":[{"fit":"aproximado","icon":"icons/ta_tacpro_56_mw4_icon.webp","name":"TA TacPro-56","type":"Muzzle","type_es":"Boca de cañón"},{"fit":"aproximado","icon":"icons/rv_b_v2_barrel_mw4_icon.webp","name":"RV-B v2 Barrel","type":"Barrel","type_es":"Cañón"},{"fit":"aproximado","icon":"icons/fss_fireline_grip_mw4_icon.webp","name":"FSS Fireline Grip","type":"Underbarrel","type_es":"Acople inferior"},{"fit":"aproximado","icon":"icons/exp_u_turn_stock_mw4_icon.webp","name":"EXP U-Turn Stock","type":"Stock","type_es":"Culata"},{"fit":"interno","icon":"icons/ammunition_mw4_icon.webp","name":"4.6x30mm High Velocity","type":"Ammunition","type_es":"Munición"}],"build_code":"S03-3K9Y5-L7T46-8711","id":"vel46","image":"img/vel46.png","model":"models/vel46.glb","model_note":"Modelo 3D de su contraparte real exacta (MP7), con la clase meta montada. Recreación, no es el modelo del juego.","name":"VEL 46","pick_rate":"1.5%","role":"Corto alcance","section":"smg"},{"attachments":[{"fit":"aproximado","icon":"icons/zlr_mag_z_9_mw4_icon.webp","name":"ZLR Mag-Z 9","type":"Barrel","type_es":"Cañón"},{"fit":"aproximado","icon":"icons/40_round_mag_mw4_icon.webp","name":"40 Round Mag","type":"Magazine","type_es":"Cargador"},{"fit":"aproximado","icon":"icons/demo_stp_1_mw4_icon.webp","name":"Demo STP-1","type":"Rear Grip","type_es":"Empuñadura trasera"},{"fit":"aproximado","icon":"icons/exp_g2_44_stock_mw4_icon.webp","name":"EXP G2-44 Stock","type":"Stock","type_es":"Culata"},{"fit":"interno","icon":"icons/ammunition_mw4_icon.webp","name":"9mm Parabellum High Velocity","type":"Ammunition","type_es":"Munición"}],"build_code":"S06-3K9Y5-K39PZ-B911","id":"iso","image":"img/iso.png","model":"models/iso.glb","model_note":"Modelo 3D recreado de su contraparte real (subfusil tipo SIG MPX), con la clase meta montada. Aproximado, no es el modelo del juego.","name":"ISO Nightshade","pick_rate":"7.4%","role":"Corto alcance","section":"smg"}]}
+{
+ "source": "CODMunity (estadísticas y tasa de elección reales) — ranking actualizado el 24/11/2026; clases de Warzone capturadas el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
+ "source_url": "https://codmunity.gg/weapons/mw4/tier-list",
+ "updated_at": "2026-12-01",
+ "version": 2,
+ "weapons": [
+  {
+   "attachments": [
+    {
+     "fit": "aproximado",
+     "icon": "icons/locus_px3_canted_mw4_icon.webp",
+     "name": "Locus PX3 Canted",
+     "type": "Optic",
+     "type_es": "Mira"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/fss_is300_mw4_icon.webp",
+     "name": "FSS IS300",
+     "type": "Muzzle",
+     "type_es": "Boca de cañón"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/io_556_tac_18_mw4_icon.webp",
+     "name": "IO-556 Tac 18\"",
+     "type": "Barrel",
+     "type_es": "Cañón"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/fss_fireline_grip_mw4_icon.webp",
+     "name": "FSS Fireline Grip",
+     "type": "Underbarrel",
+     "type_es": "Acople inferior"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/60_round_mag_mw4_icon_v2.webp",
+     "name": "60 Round Mag",
+     "type": "Magazine",
+     "type_es": "Cargador"
+    }
+   ],
+   "build_code": "A02-2TKF8-24ZCN-11",
+   "id": "osprey",
+   "image": "img/osprey.png",
+   "model": "models/osprey.glb",
+   "model_note": "Modelo 3D recreado de su contraparte real (fusil de asalto moderno tipo SCAR-L), con la clase meta montada. Aproximado, no es el modelo del juego.",
+   "name": "Cronen Osprey",
+   "pick_rate": "12.3%",
+   "role": "Largo alcance",
+   "section": "ar"
+  },
+  {
+   "attachments": [
+    {
+     "fit": "aproximado",
+     "icon": "icons/locus_px3_canted_mw4_icon.webp",
+     "name": "Locus PX3 Canted",
+     "type": "Optic",
+     "type_es": "Mira"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/fss_is300_mw4_icon.webp",
+     "name": "FSS IS300",
+     "type": "Muzzle",
+     "type_es": "Boca de cañón"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/mugi_seungri_0p_609mm_mw4_icon.webp",
+     "name": "Mugi Seungri-0P 609mm",
+     "type": "Barrel",
+     "type_es": "Cañón"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/40_round_mag_hyeon_burst_mw4_icon.webp",
+     "name": "40 Round Mag",
+     "type": "Magazine",
+     "type_es": "Cargador"
+    },
+    {
+     "fit": "interno",
+     "icon": "icons/ammunition_mw4_icon.webp",
+     "name": "6.8x43mm High Velocity",
+     "type": "Ammunition",
+     "type_es": "Munición"
+    },
+    {
+     "fit": "interno",
+     "icon": "icons/hyeon_auto_mw4_icon.webp",
+     "name": "Hyeon Auto",
+     "type": "Apex",
+     "type_es": "Ápex"
+    }
+   ],
+   "build_code": "A09-3KBRP-XM6IH-6911",
+   "id": "hyeon",
+   "image": "img/hyeon.png",
+   "model": "models/hyeon.glb",
+   "model_note": "Modelo 3D recreado de su contraparte real (fusil bullpup tipo AUG), con la clase meta montada. Aproximado, no es el modelo del juego.",
+   "name": "Hyeon Burst",
+   "pick_rate": "2.1%",
+   "role": "Largo alcance",
+   "section": "ar"
+  },
+  {
+   "attachments": [
+    {
+     "fit": "aproximado",
+     "icon": "icons/zlr_type_c_mw4_icon.webp",
+     "name": "ZLR Type C",
+     "type": "Optic",
+     "type_es": "Mira"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/xrk_mil_tac_suppressor_mw4_icon.webp",
+     "name": "XRK Mil-Tac Suppressor",
+     "type": "Muzzle",
+     "type_es": "Boca de cañón"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/hurricane_grip_mw4_icon.webp",
+     "name": "Hurricane Grip",
+     "type": "Underbarrel",
+     "type_es": "Acople inferior"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/hurricane_stock_mw4_icon.webp",
+     "name": "Hurricane Stock",
+     "type": "Stock",
+     "type_es": "Culata"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/sa_laz_500_mw4_icon.webp",
+     "name": "SA Laz-500",
+     "type": "Laser",
+     "type_es": "Láser"
+    },
+    {
+     "fit": "interno",
+     "icon": "icons/m4_hurricane_mw4_icon.webp",
+     "name": "M4 Hurricane",
+     "type": "Apex",
+     "type_es": "Ápex"
+    }
+   ],
+   "build_code": "A05-B1GMX-4IEU1-1",
+   "id": "m4",
+   "image": "img/m4.png",
+   "model": "models/m4.glb",
+   "model_note": "Modelo 3D de su contraparte real exacta (M4A1), con la clase meta montada. Recreación, no es el modelo del juego.",
+   "name": "M4",
+   "pick_rate": "1%",
+   "role": "Apoyo de francotirador",
+   "section": "ar"
+  },
+  {
+   "attachments": [
+    {
+     "fit": "aproximado",
+     "icon": "icons/ta_tacpro_56_mw4_icon.webp",
+     "name": "TA TacPro-56",
+     "type": "Muzzle",
+     "type_es": "Boca de cañón"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/rv_b_v2_barrel_mw4_icon.webp",
+     "name": "RV-B v2 Barrel",
+     "type": "Barrel",
+     "type_es": "Cañón"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/fss_fireline_grip_mw4_icon.webp",
+     "name": "FSS Fireline Grip",
+     "type": "Underbarrel",
+     "type_es": "Acople inferior"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/exp_u_turn_stock_mw4_icon.webp",
+     "name": "EXP U-Turn Stock",
+     "type": "Stock",
+     "type_es": "Culata"
+    },
+    {
+     "fit": "interno",
+     "icon": "icons/ammunition_mw4_icon.webp",
+     "name": "4.6x30mm High Velocity",
+     "type": "Ammunition",
+     "type_es": "Munición"
+    }
+   ],
+   "build_code": "S03-3K9Y5-L7T46-8711",
+   "id": "vel46",
+   "image": "img/vel46.png",
+   "model": "models/vel46.glb",
+   "model_note": "Modelo 3D de su contraparte real exacta (MP7), con la clase meta montada. Recreación, no es el modelo del juego.",
+   "name": "VEL 46",
+   "pick_rate": "1.3%",
+   "role": "Corto alcance",
+   "section": "smg"
+  },
+  {
+   "attachments": [
+    {
+     "fit": "aproximado",
+     "icon": "icons/zlr_mag_z_9_mw4_icon.webp",
+     "name": "ZLR Mag-Z 9",
+     "type": "Barrel",
+     "type_es": "Cañón"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/40_round_mag_mw4_icon.webp",
+     "name": "40 Round Mag",
+     "type": "Magazine",
+     "type_es": "Cargador"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/demo_stp_1_mw4_icon.webp",
+     "name": "Demo STP-1",
+     "type": "Rear Grip",
+     "type_es": "Empuñadura trasera"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "icons/exp_g2_44_stock_mw4_icon.webp",
+     "name": "EXP G2-44 Stock",
+     "type": "Stock",
+     "type_es": "Culata"
+    },
+    {
+     "fit": "interno",
+     "icon": "icons/ammunition_mw4_icon.webp",
+     "name": "9mm Parabellum High Velocity",
+     "type": "Ammunition",
+     "type_es": "Munición"
+    }
+   ],
+   "build_code": "S06-3K9Y5-K39PZ-B911",
+   "id": "iso",
+   "image": "img/iso.png",
+   "model": "models/iso.glb",
+   "model_note": "Modelo 3D recreado de su contraparte real (subfusil tipo SIG MPX), con la clase meta montada. Aproximado, no es el modelo del juego.",
+   "name": "ISO Nightshade",
+   "pick_rate": "7.4%",
+   "role": "Corto alcance",
+   "section": "smg"
+  }
+ ]
+}
