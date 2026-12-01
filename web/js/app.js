@@ -60,13 +60,21 @@
     return 'Pieza 3D: aproximada';
   }
 
+  function isMeta(w) {
+    // La selección meta vive en el canal (meta_ids), no en el código:
+    // la app la compone desde su biblioteca interna sin reinstalar.
+    if (data.meta_ids && data.meta_ids.length) return data.meta_ids.indexOf(w.id) >= 0;
+    return true;
+  }
+
   function render() {
+    cmpFilled = false; // los selectores del comparador se rellenan con los datos vigentes
     $('sourceLine').innerHTML =
       'Fuente: <b style="color:var(--txt)">CODMunity</b> · Datos del meta: ' +
       (data.updated_at || '—') + '<br>Las clases de abajo son las de Warzone.';
     var html = '';
     SECTIONS.forEach(function (sec) {
-      var ws = data.weapons.filter(function (w) { return w.section === sec.key; });
+      var ws = data.weapons.filter(function (w) { return w.section === sec.key && isMeta(w); });
       if (!ws.length) return;
       html += '<div class="section-head"><div class="bar"></div><h2>' + sec.title +
               '</h2><div class="count">' + ws.length + ' ARMAS</div></div>';
@@ -101,6 +109,29 @@
           '</div></article>';
       });
     });
+    // Biblioteca interna completa: las armas que hoy no están en la
+    // selección meta siguen dentro de la app, con su ficha completa.
+    var lib = data.weapons.filter(function (w) { return !isMeta(w); });
+    if (lib.length) {
+      html += '<div class="section-head"><div class="bar"></div><h2>Biblioteca — fuera del meta</h2>' +
+              '<div class="count">' + lib.length + ' ARMAS</div></div>';
+      lib.forEach(function (w) {
+        html += '<article class="card lib-card">' +
+          '<div class="hero"><img src="' + w.image + '" alt="' + w.name + '"></div>' +
+          '<div class="body">' +
+            '<div class="wname">' + w.name + '</div>' +
+            '<div class="chips">' +
+              '<span class="chip">' + (w.section === 'ar' ? 'Fusil de asalto' : 'Subfusil') + '</span>' +
+              '<span class="chip">Elección <b>' + w.pick_rate + '</b></span>' +
+              '<span class="chip">En la biblioteca</span>' +
+            '</div>' +
+            '<div class="actions">' +
+              '<button class="btn-3d" data-open="' + w.id + '">Ver ficha y 3D</button>' +
+              '<button class="btn-class" data-open="' + w.id + '" data-scroll="atts">Su clase</button>' +
+            '</div>' +
+          '</div></article>';
+      });
+    }
     $('sections').innerHTML = html;
     $('credits').innerHTML =
       'Datos del meta: CODMunity (codmunity.gg), contrastados con las notas oficiales ' +
@@ -119,6 +150,216 @@
     });
   }
 
+  /* ---------------- estadísticas reales + comparador (v1.2) ----------------
+     Las cifras vienen de los datos (campo stats de cada arma, tomado
+     de la página viva de CODMunity y refrescado por el robot). Lo que
+     la fuente no da, la fila no existe: nunca se inventa un número. */
+  function statNum(v) {
+    if (v == null) return null;
+    var n = parseFloat(String(v).replace(',', ''));
+    return isNaN(n) ? null : n;
+  }
+  function loadoutTtk(w, range) {
+    var lt = (w.stats || {}).loadout_ttk || {};
+    return lt['ttk_' + range + ' m'] || null;
+  }
+  var STAT_GROUPS = [
+    { title: 'TTK con su clase n.º 1 (Warzone)', rows: [
+      { label: 'TTK · 0–10 m', better: 'low', get: function (w) { return loadoutTtk(w, '0_10'); } },
+      { label: 'TTK · 10–40 m', better: 'low', get: function (w) { return loadoutTtk(w, '10_40'); } },
+      { label: 'TTK · 40–80 m', better: 'low', get: function (w) { return loadoutTtk(w, '40_80'); } },
+      { label: 'TTK · 80–120 m', better: 'low', get: function (w) { return loadoutTtk(w, '80_120'); } },
+      { label: 'EaseScore de la clase', better: 'high', get: function (w) { return (w.stats || {}).loadout_ease_score || null; } },
+    ] },
+    { title: 'Arma base', rows: [
+      { label: 'TTK · 0–10 m', better: 'low', get: function (w) { return (w.stats || {}).ttk_0_10 || null; } },
+      { label: 'TTK · 10–40 m', better: 'low', get: function (w) { return (w.stats || {}).ttk_10_40 || null; } },
+      { label: 'TTK · 40–80 m', better: 'low', get: function (w) { return (w.stats || {}).ttk_40_80 || null; } },
+      { label: 'TTK · 80–120 m', better: 'low', get: function (w) { return (w.stats || {}).ttk_80_120 || null; } },
+      { label: 'Cadencia', better: 'high', get: function (w) { return (w.stats || {}).fire_rate || null; } },
+      { label: 'Velocidad de bala', better: 'high', get: function (w) { return (w.stats || {}).bullet_velocity || null; } },
+      { label: 'Alcance hitscan', better: 'high', get: function (w) { return (w.stats || {}).hitscan_range || null; } },
+      { label: 'Cargador (base)', better: 'high', get: function (w) { return (w.stats || {}).mag_size || null; } },
+      { label: 'Velocidad ADS', better: 'low', get: function (w) { return (w.stats || {}).ads_speed || null; } },
+      { label: 'Recarga', better: 'low', get: function (w) { return (w.stats || {}).reload_speed || null; } },
+      { label: 'EaseScore (base)', better: 'high', get: function (w) { return (w.stats || {}).ease_score || null; } },
+    ] },
+  ];
+
+  function renderStats(w) {
+    var box = $('dStats'), note = $('dStatsNote');
+    if (!w.stats) { box.innerHTML = ''; note.textContent = ''; return; }
+    var html = '';
+    STAT_GROUPS.forEach(function (g) {
+      var cells = '';
+      g.rows.forEach(function (r) {
+        var v = r.get(w);
+        if (v == null) return;
+        cells += '<div class="stat-cell' + (r.label.indexOf('TTK · 0') === 0 ? ' hero' : '') + '">' +
+          '<span class="sl">' + r.label + '</span><span class="sv">' + v + '</span></div>';
+      });
+      if (cells) html += '<div class="d-sec" style="margin-top:16px">' + g.title + '</div>' +
+        '<div class="stats-grid">' + cells + '</div>';
+    });
+    box.innerHTML = html;
+    note.textContent = w.stats_source || '';
+  }
+
+  var cmpFilled = false;
+  function fillCompareSelects() {
+    var opts = data.weapons.map(function (w) {
+      return '<option value="' + w.id + '">' + w.name +
+        (w.section === 'ar' ? ' · Fusil' : ' · Subfusil') + '</option>';
+    }).join('');
+    $('cmpA').innerHTML = opts;
+    $('cmpB').innerHTML = opts;
+    cmpFilled = true;
+  }
+  function weaponById(id) {
+    return data.weapons.filter(function (x) { return x.id === id; })[0];
+  }
+  function renderCompare() {
+    var a = weaponById($('cmpA').value), b = weaponById($('cmpB').value);
+    if (!a || !b) return;
+    $('cmpHeads').innerHTML = [a, b].map(function (w) {
+      return '<div class="cmp-head"><img src="' + w.image + '" alt="' + w.name + '">' +
+        '<div class="cn">' + w.name + '</div></div>';
+    }).join('');
+    var html = '<table class="cmp">';
+    STAT_GROUPS.forEach(function (g) {
+      html += '<tr class="cmp-group"><td colspan="3">' + g.title + '</td></tr>';
+      g.rows.forEach(function (r) {
+        var va = r.get(a), vb = r.get(b);
+        if (va == null && vb == null) return;
+        var na = statNum(va), nb = statNum(vb), winA = '', winB = '';
+        if (na != null && nb != null && na !== nb) {
+          if (r.better === 'low') { if (na < nb) winA = ' win'; else winB = ' win'; }
+          else { if (na > nb) winA = ' win'; else winB = ' win'; }
+        }
+        html += '<tr><td class="' + (va == null ? 'na' : '') + winA + '">' + (va == null ? '—' : va) + '</td>' +
+          '<td class="lab">' + r.label + '</td>' +
+          '<td class="' + (vb == null ? 'na' : '') + winB + '">' + (vb == null ? '—' : vb) + '</td></tr>';
+      });
+    });
+    html += '</table>';
+    $('cmpTable').innerHTML = html;
+  }
+  function openCompare(preselectId) {
+    if (!cmpFilled) fillCompareSelects();
+    if (preselectId) $('cmpA').value = preselectId;
+    if ($('cmpA').value === $('cmpB').value) {
+      var other = data.weapons.filter(function (w) { return w.id !== $('cmpA').value; })[0];
+      if (other) $('cmpB').value = other.id;
+    }
+    renderCompare();
+    $('compare').classList.add('open');
+    $('compare').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCompare() {
+    $('compare').classList.remove('open');
+    if (!$('detail').classList.contains('open')) document.body.style.overflow = '';
+  }
+
+  /* ---------------- camo cósmico animado ----------------
+     La nebulosa vive DENTRO de la superficie del modelo: es la
+     textura (map + emissiveMap) de sus propios materiales, con el
+     offset animado. Nada sale de la silueta: sin humo ni partículas.
+     Cada arma trae su paleta en los datos (distinta por arma). */
+  var REDUCED_MOTION = false;
+  try { REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var camoEnabled = true;
+
+  function seededRng(seedStr) {
+    var h = 2166136261;
+    for (var i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return function () {
+      h = Math.imul(h ^ (h >>> 15), 2246822507);
+      h = Math.imul(h ^ (h >>> 13), 3266489909);
+      return ((h ^= h >>> 16) >>> 0) / 4294967296;
+    };
+  }
+
+  function nebulaTexture(w) {
+    var pal = w.camo || { base: '#160a2e', nebula: '#7b2ff7', accent: '#f72fd7', stars: '#eaf6ff' };
+    var S = 512, cv = document.createElement('canvas');
+    cv.width = cv.height = S;
+    var ctx = cv.getContext('2d');
+    var rnd = seededRng(w.id + ':' + pal.nebula);
+    ctx.fillStyle = pal.base; ctx.fillRect(0, 0, S, S);
+    // nubes de la nebulosa: manchas suaves que se repiten al fluir
+    for (var i = 0; i < 110; i++) {
+      var x = rnd() * S, y = rnd() * S, r = 26 + rnd() * 130;
+      var col = rnd() < 0.62 ? pal.nebula : pal.accent;
+      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 0.05 + rnd() * 0.13;
+      ctx.fillStyle = g;
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      // réplica envuelta para que el desplazamiento no deje costura
+      ctx.fillRect(x - r - S, y - r, r * 2, r * 2);
+      ctx.fillRect(x - r + S, y - r, r * 2, r * 2);
+      ctx.fillRect(x - r, y - r - S, r * 2, r * 2);
+      ctx.fillRect(x - r, y - r + S, r * 2, r * 2);
+    }
+    // vetas oscuras (profundidad, como la muestra aprobada)
+    ctx.globalAlpha = 1;
+    for (var j = 0; j < 26; j++) {
+      var x2 = rnd() * S, y2 = rnd() * S, r2 = 30 + rnd() * 90;
+      var g2 = ctx.createRadialGradient(x2, y2, 0, x2, y2, r2);
+      g2.addColorStop(0, 'rgba(0,0,0,0.5)'); g2.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g2; ctx.fillRect(x2 - r2, y2 - r2, r2 * 2, r2 * 2);
+    }
+    // estrellas dentro de la superficie
+    for (var k = 0; k < 420; k++) {
+      ctx.globalAlpha = 0.25 + rnd() * 0.75;
+      ctx.fillStyle = pal.stars;
+      var sr = rnd() < 0.92 ? 1 : 2;
+      ctx.fillRect(rnd() * S, rnd() * S, sr, sr);
+    }
+    ctx.globalAlpha = 1;
+    var tex = new THREE.CanvasTexture(cv);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(1.7, 1.7);
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
+  function applyCamo(viewerObj, w, on) {
+    if (!viewerObj || !viewerObj.model) return;
+    if (!viewerObj.camoTex) {
+      viewerObj.camoTex = nebulaTexture(w);
+      viewerObj.camoSaved = [];
+      viewerObj.model.traverse(function (n) {
+        if (n.isMesh && n.material && n.material.isMeshStandardMaterial) {
+          viewerObj.camoSaved.push({
+            m: n.material,
+            map: n.material.map, emissiveMap: n.material.emissiveMap,
+            emissive: n.material.emissive ? n.material.emissive.getHex() : 0,
+            emissiveIntensity: n.material.emissiveIntensity,
+            color: n.material.color ? n.material.color.getHex() : 0xffffff,
+          });
+        }
+      });
+    }
+    viewerObj.camoSaved.forEach(function (s) {
+      if (on) {
+        s.m.map = viewerObj.camoTex;
+        s.m.emissiveMap = viewerObj.camoTex;
+        s.m.emissive = new THREE.Color((w.camo || {}).nebula || '#7b2ff7');
+        s.m.emissiveIntensity = 0.5;
+        s.m.color = new THREE.Color(0xffffff);
+      } else {
+        s.m.map = s.map; s.m.emissiveMap = s.emissiveMap;
+        s.m.emissive = new THREE.Color(s.emissive);
+        s.m.emissiveIntensity = s.emissiveIntensity;
+        s.m.color = new THREE.Color(s.color);
+      }
+      s.m.needsUpdate = true;
+    });
+    viewerObj.camoOn = on;
+  }
+
   /* ---------------- detalle + visor 3D ---------------- */
   var viewer = null; // {renderer, scene, camera, controls, raf, model}
   function disposeViewer() {
@@ -131,9 +372,11 @@
     viewer = null;
   }
 
+  var currentDetailId = null;
   function openDetail(id, scrollTo) {
     var w = data.weapons.filter(function (x) { return x.id === id; })[0];
     if (!w) return;
+    currentDetailId = id;
     $('dName').textContent = w.name;
     $('dChips').innerHTML =
       '<span class="chip hot">' + w.role + '</span>' +
@@ -151,6 +394,7 @@
         '<div class="aname">' + a.name + '</div>' +
         '<div class="fit">' + fitLabel(a.fit) + '</div></div>';
     }).join('');
+    renderStats(w);
     $('detail').classList.add('open');
     $('detail').scrollTop = 0;
     document.body.style.overflow = 'hidden';
@@ -240,7 +484,12 @@
       controls.target.set(0, 0, 0);
       controls.update();
       $('viewerLoading').style.display = 'none';
-      if (viewer) viewer.model = wrap;
+      if (viewer) {
+        viewer.model = wrap;
+        viewer.weapon = w;
+        applyCamo(viewer, w, camoEnabled);
+        updateCamoBtn();
+      }
     }, undefined, function () {
       $('viewerLoading').textContent = 'No se pudo cargar el modelo 3D';
     });
@@ -248,6 +497,12 @@
     (function animate() {
       if (!viewer) return;
       viewer.raf = requestAnimationFrame(animate);
+      // la nebulosa fluye dentro de la superficie (offset de textura)
+      if (viewer.camoOn && viewer.camoTex && !REDUCED_MOTION) {
+        var t = performance.now() * 0.001;
+        viewer.camoTex.offset.x = (t * 0.011) % 1;
+        viewer.camoTex.offset.y = Math.sin(t * 0.07) * 0.03;
+      }
       viewer.controls.update();
       viewer.renderer.render(viewer.scene, viewer.camera);
     })();
@@ -262,11 +517,30 @@
     window.addEventListener('resize', viewer.onResize);
   }
 
+  function updateCamoBtn() {
+    var b = $('btnCamo');
+    if (!b) return;
+    var w = viewer && viewer.weapon;
+    b.textContent = 'Camo cósmico' + (w && w.camo ? ' · ' + w.camo.name : '') + ': ' + (camoEnabled ? 'SÍ' : 'NO');
+    b.classList.toggle('off', !camoEnabled);
+  }
+  $('btnCamo').addEventListener('click', function () {
+    camoEnabled = !camoEnabled;
+    if (viewer && viewer.weapon) applyCamo(viewer, viewer.weapon, camoEnabled);
+    updateCamoBtn();
+  });
+
   $('btnBack').addEventListener('click', function () {
     $('detail').classList.remove('open');
     document.body.style.overflow = '';
     disposeViewer();
   });
+
+  $('btnCompare').addEventListener('click', function () { openCompare(null); });
+  $('btnCmpThis').addEventListener('click', function () { openCompare(currentDetailId); });
+  $('btnCmpBack').addEventListener('click', closeCompare);
+  $('cmpA').addEventListener('change', renderCompare);
+  $('cmpB').addEventListener('change', renderCompare);
 
   /* ---------------- actualizaciones ---------------- */
   function checkUpdates(manual) {

@@ -227,6 +227,17 @@
     color:var(--cyan);font-size:12.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
     text-shadow:0 0 14px rgba(87,217,255,.6);animation:pulseGlow 1.6s ease-in-out infinite;
   }
+  .btn-camo{
+    margin-top:12px;width:100%;border:0;cursor:pointer;padding:13px 10px;
+    font-family:var(--disp);font-size:14px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;
+    color:#0d0618;background:linear-gradient(90deg,#b26bff,#f72fd7 55%,#57d9ff);
+    clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+    filter:drop-shadow(0 5px 16px rgba(183,107,255,.35));
+  }
+  .btn-camo.off{color:var(--txt);background:linear-gradient(170deg, rgba(52,72,108,.55), rgba(14,20,32,.65));
+    box-shadow:inset 0 0 0 1px rgba(110,145,190,.4);filter:none}
+  .btn-camo:active{transform:scale(.985)}
+  .lib-card .hero{aspect-ratio:2.6/1;opacity:.92}
   .model-note{margin-top:11px;font-size:12px;color:var(--muted);line-height:1.55}
   .d-sec{margin:24px 2px 12px;font-family:var(--disp);font-size:15px;font-weight:900;font-style:italic;
     letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
@@ -265,14 +276,95 @@
     opacity:0;transition:all .35s ease;max-width:88vw;
   }
   #toast.show{transform:translate(-50%,0);opacity:1}
+  /* ===== v1.2 — interfaz de lujo: fondo animado + botones vivos =====
+     El fondo es una malla de gradientes que se mueve SOLO con
+     transform/opacity en capas fijas (will-change): coste cero de
+     fluidez. Con «Reducir movimiento» queda estático y lujoso. */
+  .bg-anim{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .bg-anim i{position:absolute;border-radius:50%;filter:blur(55px);will-change:transform,opacity;opacity:.85}
+  .bg-anim .b1{width:78vw;height:78vw;left:-20vw;top:-26vw;
+    background:radial-gradient(circle,rgba(255,140,26,.36),transparent 65%);
+    animation:drift1 27s ease-in-out infinite alternate}
+  .bg-anim .b2{width:66vw;height:66vw;right:-18vw;top:6vh;
+    background:radial-gradient(circle,rgba(87,217,255,.30),transparent 65%);
+    animation:drift2 32s ease-in-out infinite alternate}
+  .bg-anim .b3{width:60vw;height:60vw;left:8vw;bottom:-30vw;
+    background:radial-gradient(circle,rgba(178,107,255,.22),transparent 65%);
+    animation:drift3 37s ease-in-out infinite alternate}
+  @keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(10vw,7vh,0) scale(1.16)}}
+  @keyframes drift2{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(-9vw,10vh,0) scale(.94)}}
+  @keyframes drift3{from{transform:translate3d(0,0,0) scale(.95);opacity:.7}to{transform:translate3d(7vw,-6vh,0) scale(1.14);opacity:.95}}
+  #detail .bg-anim,#compare .bg-anim{position:absolute}
+  .wrap{position:relative;z-index:1}
+  .d-wrap{position:relative;z-index:1}
+  /* botones de lujo: cristal, borde luminoso, brillo y pulsación viva */
+  .btn-3d,.btn-class,.btn-copy,.btn-back,.btn-camo,.mini-att,#btnCompare{
+    transition:transform .16s ease,filter .16s ease,box-shadow .25s ease}
+  .btn-3d{box-shadow:0 0 0 1px rgba(165,236,255,.55),0 0 18px rgba(87,217,255,.30),inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn-class{box-shadow:inset 0 0 0 1px rgba(140,180,235,.55),inset 0 1px 0 rgba(255,255,255,.14),0 0 14px rgba(87,217,255,.10)}
+  .btn-copy{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 12px rgba(255,140,26,.14)}
+  .btn-back{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 12px rgba(87,217,255,.12)}
+  .btn-camo{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 20px rgba(183,107,255,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+  .btn-3d:active,.btn-class:active,.btn-camo:active,#btnCompare:active{
+    transform:scale(.965);filter:brightness(1.22)}
+  .btn-copy:active,.btn-back:active{transform:scale(.95);filter:brightness(1.3)}
+  .mini-att{transition:transform .14s ease,border-color .2s ease,box-shadow .2s ease}
+  .mini-att:active{box-shadow:0 0 14px rgba(87,217,255,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+  #btnCompare{
+    margin-top:10px;width:100%;border:0;cursor:pointer;padding:14px 10px;position:relative;overflow:hidden;
+    font-family:var(--disp);font-size:15px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#0d0618;
+    background:linear-gradient(90deg,#b26bff,#f72fd7 55%,#57d9ff);
+    clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+    filter:drop-shadow(0 6px 18px rgba(183,107,255,.35));
+  }
+  #btnCompare::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);
+    animation:sweep 4.4s ease-in-out infinite}
+  /* ---------- estadísticas y comparador (v1.2) ---------- */
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .stat-cell{border-radius:12px;padding:10px 12px;
+    background:linear-gradient(165deg, rgba(38,52,78,.5), rgba(9,13,20,.75));
+    border:1px solid rgba(96,130,175,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+  .stat-cell .sl{display:block;font-size:9.5px;font-weight:800;letter-spacing:.18em;
+    color:var(--muted);text-transform:uppercase}
+  .stat-cell .sv{display:block;margin-top:3px;font-family:var(--disp);font-size:19px;
+    font-weight:900;color:var(--cyan2);text-shadow:0 0 12px rgba(87,217,255,.35)}
+  .stat-cell.hero .sv{color:#ffd9ae;text-shadow:0 0 12px rgba(255,140,26,.4)}
+  #compare{position:fixed;inset:0;z-index:45;display:none;overflow-y:auto;background:var(--bg)}
+  #compare.open{display:block}
+  #compare::-webkit-scrollbar{width:0}
+  .cmp-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .cmp-pick select{width:100%;padding:12px 10px;border-radius:11px;color:var(--txt);
+    background:linear-gradient(170deg, rgba(46,64,96,.6), rgba(12,17,27,.8));
+    border:1px solid rgba(110,145,190,.5);font-size:14px;font-weight:700;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 12px rgba(87,217,255,.08)}
+  .cmp-heads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .cmp-head{border-radius:13px;overflow:hidden;border:1px solid rgba(96,130,175,.4);
+    background:linear-gradient(170deg, rgba(33,46,70,.6), rgba(8,11,18,.85))}
+  .cmp-head img{width:100%;height:74px;object-fit:contain;display:block;
+    background:radial-gradient(80% 110% at 50% 110%, rgba(255,140,26,.2), transparent 62%)}
+  .cmp-head .cn{padding:7px 10px 9px;font-family:var(--disp);font-size:15px;font-weight:900;
+    font-style:italic;text-transform:uppercase}
+  table.cmp{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+  table.cmp th,table.cmp td{padding:9px 8px;border-bottom:1px solid rgba(110,145,190,.18);text-align:center}
+  table.cmp th.lab,table.cmp td.lab{text-align:left;color:var(--muted);font-size:10.5px;
+    font-weight:800;letter-spacing:.12em;text-transform:uppercase;width:34%}
+  table.cmp td{font-family:var(--mono);color:#d7e3f2}
+  table.cmp td.win{color:#7dffa8;font-weight:800;text-shadow:0 0 10px rgba(60,255,140,.35)}
+  table.cmp td.na{color:var(--muted)}
+  .cmp-group td{padding-top:15px;color:var(--orange2);font-family:var(--disp);font-size:12px;
+    font-weight:900;letter-spacing:.2em;text-transform:uppercase;text-align:left}
   @media (prefers-reduced-motion: reduce){
     .card{animation:none}
     #btnUpdate::after{animation:none;display:none}
+    #btnCompare::after{animation:none;display:none}
+    .bg-anim i{animation:none !important}
     .section-head .bar,.viewer-loading{animation:none}
   }
 </style>
 </head>
 <body>
+<div class="bg-anim" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div class="wrap" id="listView">
   <header>
     <div class="kicker">Call of Duty</div>
@@ -284,6 +376,7 @@
   <div class="update-box">
     <div class="last-check">Última revisión: <b id="lastCheck">—</b></div>
     <button id="btnUpdate">Buscar actualizaciones de armas meta</button>
+    <button id="btnCompare">Comparar armas lado a lado</button>
   </div>
 
   <div id="sections"></div>
@@ -292,6 +385,7 @@
 </div>
 
 <div id="detail">
+  <div class="bg-anim" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
   <div class="d-wrap">
     <button class="btn-back" id="btnBack">‹ Volver</button>
     <div class="d-name" id="dName"></div>
@@ -299,6 +393,7 @@
     <div id="viewer"><div class="viewer-loading" id="viewerLoading">Cargando modelo 3D…</div>
       <div class="viewer-hint">Arrastra para girar · Pellizca para acercar</div>
     </div>
+    <button class="btn-camo" id="btnCamo">Camo cósmico: SÍ</button>
     <div class="model-note" id="dModelNote"></div>
     <div class="d-sec">Código de clase</div>
     <div class="code-row">
@@ -307,6 +402,25 @@
     </div>
     <div class="d-sec">Accesorios del meta</div>
     <div class="atts" id="dAtts"></div>
+    <div class="d-sec">Estadísticas reales · CODMunity</div>
+    <div id="dStats"></div>
+    <div class="model-note" id="dStatsNote"></div>
+    <button id="btnCmpThis" class="btn-class" style="margin-top:14px;width:100%;padding:13px 8px;font-family:var(--disp);font-size:14.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)">Comparar esta arma</button>
+  </div>
+</div>
+
+<div id="compare">
+  <div class="bg-anim" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="d-wrap">
+    <button class="btn-back" id="btnCmpBack">‹ Volver</button>
+    <div class="d-name">Comparador</div>
+    <div class="source-line" style="text-align:left">Dos armas de la biblioteca, lado a lado, con las cifras reales de CODMunity. En verde, la mejor cifra de cada fila.</div>
+    <div class="cmp-pick">
+      <select id="cmpA" aria-label="Primera arma"></select>
+      <select id="cmpB" aria-label="Segunda arma"></select>
+    </div>
+    <div class="cmp-heads" id="cmpHeads"></div>
+    <div id="cmpTable"></div>
   </div>
 </div>
 

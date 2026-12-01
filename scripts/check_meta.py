@@ -27,8 +27,18 @@ SLUGS = {
     "osprey": "cronen-osprey",
     "hyeon": "hyeon-burst",
     "m4": "m4",
+    "kastov": "kastov-762",
+    "axion": "axion",
+    "patriot": "patriot-xmr",
+    "squall": "cronen-squall",
+    "oden": "oden",
+    "han86": "han-86",
     "vel46": "vel-46",
     "iso": "iso-nightshade",
+    "striga": "wz-55-striga",
+    "ppsh": "ppsh-41",
+    "csg35": "csg-35",
+    "nyx": "x-58-nyx",
 }
 ROLE_ES = {
     "Long Range": "Largo alcance",
@@ -67,6 +77,46 @@ def icon_url(name):
     return f"https://assets.codmunity.gg/optimized/{slug}_mw4_icon.webp"
 
 
+STAT_LABELS = [
+    ("TTK (0-10m)", "ttk_0_10"), ("TTK (10-40m)", "ttk_10_40"),
+    ("TTK (40-80m)", "ttk_40_80"), ("TTK (80-120m)", "ttk_80_120"),
+    ("Fire Rate", "fire_rate"), ("Bullet Velocity", "bullet_velocity"),
+    ("Hitscan Range", "hitscan_range"), ("ADS Speed", "ads_speed"),
+    ("Reload Speed", "reload_speed"),
+]
+
+
+def parse_stats(page):
+    """Estadísticas reales de la página viva del arma (bloque Key Stats
+    + TTK medio y EaseScore de su clase n.º 1). Lo que la fuente no
+    publica (p. ej. daño por bala) no se inventa: se omite."""
+    s = {}
+    for label, key in STAT_LABELS:
+        m = re.search(
+            r"<span>" + re.escape(label) +
+            r"</span><strong>([\d,]+)<!-- --> <small>([^<]+)</small>", page)
+        if m:
+            s[key] = m.group(1).replace(",", "") + " " + m.group(2)
+    m = re.search(r"<span>Magazine Size</span><strong>([\d,]+)<!-- -->", page)
+    if m:
+        s["mag_size"] = m.group(1)
+    m = re.search(r"base EaseScore of ([\d.]+)/10", page)
+    if m:
+        s["ease_score"] = m.group(1) + "/10"
+    first = page.find('<div class="wx-stats">')
+    if first >= 0:
+        blk = page[first:first + 1600]
+        avgs = re.findall(
+            r"Avg TTK<!-- --> <!-- -->([\d\u2013\-]+) m</small><b>([\d,]+)<i>ms</i>", blk)
+        if avgs:
+            s["loadout_ttk"] = {
+                "ttk_" + a.replace("\u2013", "_") + " m": b + " ms" for a, b in avgs}
+        m = re.search(r"EaseScore</small><b>([\d.]+)<i>/10</i>", blk)
+        if m:
+            s["loadout_ease_score"] = m.group(1) + "/10"
+    return s
+
+
 def parse_weapon(slug):
     page = fetch(f"https://codmunity.gg/weapon/mw4/{slug}")
     m = BUILD_RE.search(page)
@@ -85,6 +135,7 @@ def parse_weapon(slug):
         "build_code": code,
         "pick_rate": pick.group(1) if pick else None,
         "attachments": atts,
+        "stats": parse_stats(page),
     }
 
 
@@ -134,6 +185,26 @@ def main():
             w["role"] = fresh["role"]
             if fresh["pick_rate"]:
                 w["pick_rate"] = fresh["pick_rate"]
+        # Estadísticas: se refrescan siempre que la fuente las dé y
+        # difieran de las guardadas (sin tocar el resto de la ficha).
+        if fresh.get("stats") and w.get("stats") != fresh["stats"]:
+            changed = True
+            print(f"ESTADÍSTICAS actualizadas en {w['name']}")
+            w["stats"] = fresh["stats"]
+
+    # Selección meta (v1.2): la app la compone desde su biblioteca
+    # interna; el canal solo dice CUÁLES son meta (tasa ≥ 1%).
+    def _pick(w):
+        try:
+            return float(str(w.get("pick_rate", "0")).rstrip("%").replace(",", "."))
+        except ValueError:
+            return 0.0
+
+    new_meta = [w["id"] for w in data["weapons"] if _pick(w) >= 1.0]
+    if new_meta != data.get("meta_ids"):
+        changed = True
+        print(f"Selección meta: {data.get('meta_ids')} -> {new_meta}")
+        data["meta_ids"] = new_meta
 
     if changed:
         data["version"] = int(data.get("version", 1)) + 1
