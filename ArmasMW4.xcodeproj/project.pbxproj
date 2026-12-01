@@ -47,8 +47,7 @@
 		333333333333333333333333 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C1C1C1C1C1C1C1C1C1C1C1C1 /* web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = web; sourceTree = "<group>"; };
-		555555555555555555555555 /* ArmasMW4.app */,
+				555555555555555555555555 /* ArmasMW4.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
