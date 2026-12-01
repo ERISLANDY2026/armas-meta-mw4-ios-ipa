@@ -80,6 +80,16 @@
               '<span class="chip">Elección <b>' + w.pick_rate + '</b></span>' +
               '<span class="chip">' + w.attachments.length + ' accesorios</span>' +
             '</div>' +
+            '<div class="mini-atts">' +
+              w.attachments.map(function (a) {
+                return '<button class="mini-att" data-open="' + w.id + '" data-scroll="atts" title="' + a.name + '">' +
+                  '<span class="mini-img"><img src="' + a.icon + '" alt="' + a.name + '" ' +
+                    'onerror="this.style.visibility=\'hidden\'"></span>' +
+                  '<span class="mini-type">' + a.type_es + '</span>' +
+                  '<span class="mini-name">' + a.name + '</span>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
             '<div class="code-row">' +
               '<div class="code"><small>CÓDIGO</small>' + w.build_code + '</div>' +
               '<button class="btn-copy" data-copy="' + w.build_code + '">Copiar</button>' +
@@ -135,7 +145,8 @@
     $('dAtts').innerHTML = w.attachments.map(function (a) {
       return '<div class="att">' +
         '<div class="imgbox"><img src="' + a.icon + '" alt="' + a.name + '" ' +
-          'onerror="this.outerHTML=\'<div class=&quot;noimg&quot;>?</div>\'"></div>' +
+          'onerror="this.outerHTML=\'<div class=&quot;noimg&quot;>' +
+          a.type_es.charAt(0) + '</div>\'"></div>' +
         '<div class="type">' + a.type_es + '</div>' +
         '<div class="aname">' + a.name + '</div>' +
         '<div class="fit">' + fitLabel(a.fit) + '</div></div>';
@@ -161,17 +172,43 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
     box.appendChild(renderer.domElement);
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 200);
 
-    scene.add(new THREE.HemisphereLight(0xcfe4ff, 0x201409, 0.95));
-    var key = new THREE.DirectionalLight(0xffffff, 1.6);
+    // Entorno de estudio procedural (softboxes): los materiales del
+    // modelo son PBR metálicos — sin mapa de entorno se ven casi
+    // negros aunque el modelo cargue. Con el entorno, el metal y el
+    // polímero se leen como en las fotos de la lista.
+    try {
+      var envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x000000);
+      var panel = function (color, k, w, h, x, y, z) {
+        var m = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+        m.material.color = new THREE.Color(color).multiplyScalar(k);
+        m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m);
+      };
+      panel(0xffffff, 7.0, 10, 3.2, -2, 7.5, 1.5);
+      panel(0xdfeaff, 4.5, 9, 2.4, 7.5, 2.5, 3.5);
+      panel(0xffe2c4, 2.6, 8, 2.0, -7.5, 1.0, 2.5);
+      panel(0xbfd9ff, 5.0, 12, 1.6, 0, 1.5, -8);
+      panel(0xffffff, 1.1, 12, 3.0, 0, -6, 2);
+      var pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(envScene, 0.05).texture;
+      pmrem.dispose();
+    } catch (e) {}
+
+    scene.add(new THREE.HemisphereLight(0xcfe4ff, 0x201409, 0.35));
+    var key = new THREE.DirectionalLight(0xffffff, 1.1);
     key.position.set(6, 9, 7); scene.add(key);
-    var rim = new THREE.DirectionalLight(0x57d9ff, 1.1);
+    var rim = new THREE.DirectionalLight(0x57d9ff, 1.4);
     rim.position.set(-8, 4, -6); scene.add(rim);
-    var warm = new THREE.PointLight(0xff8c1a, 0.9, 60);
+    var warm = new THREE.PointLight(0xff8c1a, 0.28, 60);
     warm.position.set(-5, -3, 5); scene.add(warm);
 
     var controls = new THREE.OrbitControls(camera, renderer.domElement);
