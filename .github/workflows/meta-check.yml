@@ -1,0 +1,33 @@
+name: Revisión del meta MW4 (CODMunity)
+
+# Varias veces al día: si la mejor clase de Warzone de alguna arma del
+# meta cambió en CODMunity, republica meta.json y la app se actualiza
+# sola al abrir (o al pulsar su botón de buscar actualizaciones).
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Revisar CODMunity
+        run: python3 scripts/check_meta.py
+
+      - name: Publicar si cambió el meta
+        run: |
+          if git diff --quiet -- meta.json; then
+            echo "Sin cambios: no se publica nada."
+          else
+            git config user.name "meta-check"
+            git config user.email "actions@github.com"
+            git add meta.json
+            git commit -m "Meta MW4 actualizado desde CODMunity"
+            git push
+          fi
