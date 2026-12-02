@@ -18,7 +18,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-02",
- "version": 4,
+ "version": 5,
  "weapons": [
   {
    "attachments": [
@@ -71,7 +71,7 @@
    "model": "models/osprey.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros desde la referencia real del arma, con la clase meta montada y el silenciador pegado y alineado al cañón. Recreación, no es el modelo del juego.",
    "name": "Cronen Osprey",
-   "pick_rate": "12.3%",
+   "pick_rate": "12.9%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -236,7 +236,7 @@
    "model": "models/m4.glb",
    "model_note": "Modelo 3D de su contraparte real exacta (M4A1), con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "M4",
-   "pick_rate": "1%",
+   "pick_rate": "1.1%",
    "role": "Apoyo de francotirador",
    "section": "ar",
    "stats": {
@@ -842,7 +842,7 @@
    "model": "models/iso.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros (subfusil tipo SIG MPX) con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "ISO Nightshade",
-   "pick_rate": "7.4%",
+   "pick_rate": "7.5%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -993,7 +993,7 @@
    "model": "models/csg35.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup con asa de transporte, como la CSG-35 de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "CSG-35",
-   "pick_rate": "2%",
+   "pick_rate": "1.6%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -1069,7 +1069,7 @@
    "model": "models/nyx.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil bullpup futurista con supresor integrado, como la X-58 Nyx de la referencia) con su clase montada. Recreación fiel, no es el modelo del juego.",
    "name": "X-58 Nyx",
-   "pick_rate": "2.9%",
+   "pick_rate": "2.7%",
    "role": "Apoyo de francotirador",
    "section": "smg",
    "stats": {
