@@ -58,6 +58,18 @@
     filter:drop-shadow(0 4px 14px rgba(255,140,26,.45));
   }
   .source-line{margin-top:12px;font-size:11px;color:var(--muted);line-height:1.55}
+  /* v1.3: firma del dueño — dorado 3D con barrido de brillo */
+  .owner-tag{
+    margin-top:13px;font-family:var(--disp);font-size:19px;font-weight:900;font-style:italic;
+    letter-spacing:.3em;
+    background:linear-gradient(100deg,#8a5a12 0%,#d4af37 22%,#fff3b0 50%,#d4af37 78%,#8a5a12 100%);
+    background-size:220% 100%;background-position:110% 0;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(110,74,14,.9)) drop-shadow(0 2px 0 rgba(84,56,10,.75))
+      drop-shadow(0 3px 0 rgba(58,38,6,.55)) drop-shadow(0 6px 9px rgba(0,0,0,.6));
+    animation:ownerShine 6.5s ease-in-out infinite;
+  }
+  @keyframes ownerShine{0%{background-position:110% 0}55%,100%{background-position:-110% 0}}
   /* ---------- actualización ---------- */
   .update-box{
     margin:20px 0 4px;position:relative;border-radius:16px;padding:15px;text-align:center;
@@ -368,6 +380,7 @@
     #btnUpdate::after{animation:none;display:none}
     #btnCompare::after{animation:none;display:none}
     .bg-fog i{animation:none !important}
+    .owner-tag{animation:none}
     .section-head .bar,.viewer-loading{animation:none}
   }
 </style>
@@ -380,6 +393,7 @@
     <div class="kicker">Call of Duty</div>
     <h1 class="title">Modern Warfare 4</h1>
     <div class="subtitle">Metas de Warzone</div>
+    <div class="owner-tag">Jorgito-Fk8</div>
     <div class="source-line" id="sourceLine"></div>
   </header>
 
