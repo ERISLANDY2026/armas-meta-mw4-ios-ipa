@@ -12,6 +12,87 @@
     }
   } catch (e) {}
 
+  /* ---------------- foto remota por el canal (v1.3) ----------------
+     La foto sigue a la clase: si el meta le cambia los accesorios a
+     un arma, su foto se regenera con la clase nueva y se publica en
+     el canal con un campo image_remote {url, version} en su ficha.
+     Al revisar actualizaciones, la app descarga esa foto y la
+     guarda en su caché local (localStorage): la tarjeta muestra la
+     copia descargada por encima de la foto del paquete. Si la
+     descarga falla o el archivo no es una imagen válida, se queda
+     con la que tuviera (caché anterior o la del paquete): nunca
+     una tarjeta rota. Sin image_remote en la ficha, el
+     comportamiento es idéntico al de siempre. */
+  var LS_IMG = 'mw4_img_';
+  var memImg = {}; // respaldo en memoria si localStorage no admite la foto
+  function readImgCache(id) {
+    if (memImg[id]) return memImg[id];
+    try {
+      var raw = localStorage.getItem(LS_IMG + id);
+      if (raw) { var e = JSON.parse(raw); if (e && e.src) return e; }
+    } catch (e) {}
+    return null;
+  }
+  function dispImg(w) {
+    var c = readImgCache(w.id);
+    return c ? c.src : w.image;
+  }
+  function downloadRemoteImage(w, remote, want, done) {
+    fetch(remote.url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.blob();
+    }).then(function (blob) {
+      // validar que de verdad es una imagen antes de guardarla
+      var objUrl = URL.createObjectURL(blob);
+      var probe = new Image();
+      probe.onload = function () {
+        URL.revokeObjectURL(objUrl);
+        var fr = new FileReader();
+        fr.onload = function () {
+          var entry = { v: want, src: String(fr.result) };
+          memImg[w.id] = entry;
+          try { localStorage.setItem(LS_IMG + w.id, JSON.stringify(entry)); } catch (e) {}
+          done(true);
+        };
+        fr.onerror = function () { done(false); };
+        fr.readAsDataURL(blob);
+      };
+      probe.onerror = function () { URL.revokeObjectURL(objUrl); done(false); };
+      probe.src = objUrl;
+    }).catch(function () { done(false); });
+  }
+  function syncRemoteImages(fresh) {
+    if (!fresh || !fresh.weapons) return;
+    var changed = false, pending = 0, launched = false;
+    function maybeRender() {
+      if (launched && pending === 0 && changed) {
+        render();
+        if ($('compare').classList.contains('open')) renderCompare();
+      }
+    }
+    fresh.weapons.forEach(function (fw) {
+      var remote = fw.image_remote;
+      if (remote && remote.url) {
+        var want = String(remote.version || remote.hash || remote.url);
+        var cur = readImgCache(fw.id);
+        if (!cur || String(cur.v) !== want) {
+          pending++;
+          downloadRemoteImage(fw, remote, want, function (ok) {
+            if (ok) changed = true;
+            pending--; maybeRender();
+          });
+        }
+      } else if (readImgCache(fw.id)) {
+        // el canal manda: sin campo remoto, la foto vigente es la del paquete
+        delete memImg[fw.id];
+        try { localStorage.removeItem(LS_IMG + fw.id); } catch (e) {}
+        changed = true;
+      }
+    });
+    launched = true;
+    maybeRender();
+  }
+
   var $ = function (id) { return document.getElementById(id); };
   var toastTimer = null;
   function toast(msg) {
@@ -80,7 +161,7 @@
               '</h2><div class="count">' + ws.length + ' ARMAS</div></div>';
       ws.forEach(function (w) {
         html += '<article class="card">' +
-          '<div class="hero"><img src="' + w.image + '" alt="' + w.name + '"></div>' +
+          '<div class="hero"><img src="' + dispImg(w) + '" alt="' + w.name + '"></div>' +
           '<div class="body">' +
             '<div class="wname">' + w.name + '</div>' +
             '<div class="chips">' +
@@ -117,7 +198,7 @@
               '<div class="count">' + lib.length + ' ARMAS</div></div>';
       lib.forEach(function (w) {
         html += '<article class="card lib-card">' +
-          '<div class="hero"><img src="' + w.image + '" alt="' + w.name + '"></div>' +
+          '<div class="hero"><img src="' + dispImg(w) + '" alt="' + w.name + '"></div>' +
           '<div class="body">' +
             '<div class="wname">' + w.name + '</div>' +
             '<div class="chips">' +
@@ -218,12 +299,29 @@
   function weaponById(id) {
     return data.weapons.filter(function (x) { return x.id === id; })[0];
   }
+  // Especificaciones completas de un arma, para su columna del
+  // comparador (v1.3: van debajo de su foto, no solo en la tabla).
+  function specsHtml(w) {
+    var html = '';
+    STAT_GROUPS.forEach(function (g) {
+      var rows = '';
+      g.rows.forEach(function (r) {
+        var v = r.get(w);
+        if (v == null) return;
+        rows += '<div class="sr"><span class="sl">' + r.label + '</span>' +
+          '<span class="sv">' + v + '</span></div>';
+      });
+      if (rows) html += '<div class="sg">' + g.title + '</div>' + rows;
+    });
+    return html;
+  }
   function renderCompare() {
     var a = weaponById($('cmpA').value), b = weaponById($('cmpB').value);
     if (!a || !b) return;
     $('cmpHeads').innerHTML = [a, b].map(function (w) {
-      return '<div class="cmp-head"><img src="' + w.image + '" alt="' + w.name + '">' +
-        '<div class="cn">' + w.name + '</div></div>';
+      return '<div class="cmp-head"><img src="' + dispImg(w) + '" alt="' + w.name + '">' +
+        '<div class="cn">' + w.name + '</div>' +
+        '<div class="cmp-specs">' + specsHtml(w) + '</div></div>';
     }).join('');
     var html = '<table class="cmp">';
     STAT_GROUPS.forEach(function (g) {
@@ -564,6 +662,9 @@
       } else if (manual) {
         toast('No se encontraron nuevas metas');
       }
+      // Fotos remotas: se sincronizan con cualquier respuesta válida
+      // del canal, suba o no la versión de los datos.
+      syncRemoteImages(fresh);
     }).catch(function () {
       if (manual) toast('Sin conexión. No se pudo revisar el canal de metas.');
     }).then(function () {

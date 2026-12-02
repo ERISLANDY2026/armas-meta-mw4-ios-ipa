@@ -52,4 +52,4 @@ Activision no publica un meta oficial.
 
 Codemagic (workflow `ios-unsigned-ipa` de `codemagic.yaml`) compila
 con `xcodebuild` sin firma y publica el IPA como artefacto.
-Bundle: `com.erislandy.armasmetamw4`. Versión actual: 1.2 (build 3).
+Bundle: `com.erislandy.armasmetamw4`. Versión actual: 1.3 (build 4).

@@ -1,5 +1,5 @@
 {
- "library_version": "1.2",
+ "library_version": "1.3",
  "meta_ids": [
   "osprey",
   "hyeon",
@@ -18,7 +18,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-01",
- "version": 2,
+ "version": 3,
  "weapons": [
   {
    "attachments": [
@@ -69,7 +69,7 @@
    "id": "osprey",
    "image": "img/osprey.png",
    "model": "models/osprey.glb",
-   "model_note": "Modelo 3D reconstruido fielmente por nosotros (fusil moderno tipo SCAR) con la clase meta montada y el silenciador pegado y alineado al cañón. Recreación, no es el modelo del juego.",
+   "model_note": "Modelo 3D reconstruido fielmente por nosotros desde la referencia real del arma, con la clase meta montada y el silenciador pegado y alineado al cañón. Recreación, no es el modelo del juego.",
    "name": "Cronen Osprey",
    "pick_rate": "12.3%",
    "role": "Largo alcance",

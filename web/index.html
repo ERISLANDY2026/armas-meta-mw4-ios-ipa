@@ -180,12 +180,7 @@
     box-shadow:inset 0 0 0 1px rgba(110,145,190,.4)}
   .btn-3d:active,.btn-class:active{transform:scale(.98)}
   /* ---------- detalle ---------- */
-  #detail{position:fixed;inset:0;z-index:40;display:none;overflow-y:auto;
-    background:
-      radial-gradient(120% 50% at 50% -5%, rgba(255,140,26,.14), transparent 60%),
-      radial-gradient(70% 36% at 90% 20%, rgba(87,217,255,.07), transparent 60%),
-      repeating-linear-gradient(0deg, rgba(120,170,220,.04) 0 1px, transparent 1px 42px),
-      var(--bg);}
+  #detail{position:fixed;inset:0;z-index:40;display:none;overflow-y:auto;background:var(--bg)}
   #detail.open{display:block}
   #detail::-webkit-scrollbar{width:0}
   .d-wrap{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 46px}
@@ -276,25 +271,31 @@
     opacity:0;transition:all .35s ease;max-width:88vw;
   }
   #toast.show{transform:translate(-50%,0);opacity:1}
-  /* ===== v1.2 — interfaz de lujo: fondo animado + botones vivos =====
-     El fondo es una malla de gradientes que se mueve SOLO con
-     transform/opacity en capas fijas (will-change): coste cero de
-     fluidez. Con «Reducir movimiento» queda estático y lujoso. */
-  .bg-anim{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-  .bg-anim i{position:absolute;border-radius:50%;filter:blur(55px);will-change:transform,opacity;opacity:.85}
-  .bg-anim .b1{width:78vw;height:78vw;left:-20vw;top:-26vw;
-    background:radial-gradient(circle,rgba(255,140,26,.36),transparent 65%);
-    animation:drift1 27s ease-in-out infinite alternate}
-  .bg-anim .b2{width:66vw;height:66vw;right:-18vw;top:6vh;
-    background:radial-gradient(circle,rgba(87,217,255,.30),transparent 65%);
-    animation:drift2 32s ease-in-out infinite alternate}
-  .bg-anim .b3{width:60vw;height:60vw;left:8vw;bottom:-30vw;
-    background:radial-gradient(circle,rgba(178,107,255,.22),transparent 65%);
-    animation:drift3 37s ease-in-out infinite alternate}
-  @keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(10vw,7vh,0) scale(1.16)}}
-  @keyframes drift2{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(-9vw,10vh,0) scale(.94)}}
-  @keyframes drift3{from{transform:translate3d(0,0,0) scale(.95);opacity:.7}to{transform:translate3d(7vw,-6vh,0) scale(1.14);opacity:.95}}
-  #detail .bg-anim,#compare .bg-anim{position:absolute}
+  /* ===== v1.2 — interfaz de lujo: botones vivos ===== */
+  /* ===== v1.3 — fondo: arte clave MW4 + niebla leve de guerra =====
+     La foto del dueño va fija tras todo el contenido, con un velo
+     oscuro para que el texto se lea. Sobre ella se desplaza una
+     niebla leve (gradientes cálidos desenfocados, deriva lenta,
+     solo transform): coste cero de fluidez. Con «Reducir
+     movimiento» la niebla queda QUIETA (regla del dueño). */
+  .bg-photo{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:url('img/fondo.jpg') center 20%/cover no-repeat #04060a}
+  .bg-photo::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(4,6,10,.55), rgba(4,6,10,.76) 46%, rgba(4,6,10,.92))}
+  .bg-fog{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .bg-fog i{position:absolute;border-radius:50%;filter:blur(46px);will-change:transform,opacity}
+  .bg-fog .f1{width:135vw;height:34vh;left:-18vw;top:15vh;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(216,204,184,.14), transparent 70%);
+    animation:fog1 74s ease-in-out infinite alternate}
+  .bg-fog .f2{width:120vw;height:28vh;right:-22vw;top:47vh;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(192,198,208,.11), transparent 70%);
+    animation:fog2 96s ease-in-out infinite alternate}
+  .bg-fog .f3{width:150vw;height:24vh;left:-26vw;bottom:5vh;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(218,192,152,.10), transparent 70%);
+    animation:fog3 118s ease-in-out infinite alternate}
+  @keyframes fog1{from{transform:translate3d(-4vw,0,0)}to{transform:translate3d(7vw,1.6vh,0)}}
+  @keyframes fog2{from{transform:translate3d(5vw,0,0)}to{transform:translate3d(-7vw,-1.2vh,0)}}
+  @keyframes fog3{from{transform:translate3d(-6vw,0,0)}to{transform:translate3d(6vw,1vh,0)}}
   .wrap{position:relative;z-index:1}
   .d-wrap{position:relative;z-index:1}
   /* botones de lujo: cristal, borde luminoso, brillo y pulsación viva */
@@ -340,7 +341,7 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 12px rgba(87,217,255,.08)}
   .cmp-heads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
   .cmp-head{border-radius:13px;overflow:hidden;border:1px solid rgba(96,130,175,.4);
-    background:linear-gradient(170deg, rgba(33,46,70,.6), rgba(8,11,18,.85))}
+    background:linear-gradient(170deg, rgba(33,46,70,.88), rgba(8,11,18,.96))}
   .cmp-head img{width:100%;height:74px;object-fit:contain;display:block;
     background:radial-gradient(80% 110% at 50% 110%, rgba(255,140,26,.2), transparent 62%)}
   .cmp-head .cn{padding:7px 10px 9px;font-family:var(--disp);font-size:15px;font-weight:900;
@@ -354,17 +355,26 @@
   table.cmp td.na{color:var(--muted)}
   .cmp-group td{padding-top:15px;color:var(--orange2);font-family:var(--disp);font-size:12px;
     font-weight:900;letter-spacing:.2em;text-transform:uppercase;text-align:left}
+  /* v1.3: especificaciones completas de cada arma bajo su foto */
+  .cmp-specs{border-top:1px solid rgba(110,145,190,.22);padding:4px 10px 10px;text-align:left}
+  .cmp-specs .sg{margin-top:8px;font-size:9.5px;font-weight:900;letter-spacing:.18em;
+    color:var(--orange2);text-transform:uppercase}
+  .cmp-specs .sr{display:flex;justify-content:space-between;gap:8px;padding:3px 0;
+    border-bottom:1px solid rgba(110,145,190,.10);font-size:11.5px;line-height:1.3}
+  .cmp-specs .sr .sl{color:var(--muted)}
+  .cmp-specs .sr .sv{font-family:var(--mono);color:#d7e3f2;font-weight:700;text-align:right;white-space:nowrap}
   @media (prefers-reduced-motion: reduce){
     .card{animation:none}
     #btnUpdate::after{animation:none;display:none}
     #btnCompare::after{animation:none;display:none}
-    .bg-anim i{animation:none !important}
+    .bg-fog i{animation:none !important}
     .section-head .bar,.viewer-loading{animation:none}
   }
 </style>
 </head>
 <body>
-<div class="bg-anim" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<div class="bg-photo" aria-hidden="true"></div>
+<div class="bg-fog" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
 <div class="wrap" id="listView">
   <header>
     <div class="kicker">Call of Duty</div>
@@ -385,7 +395,8 @@
 </div>
 
 <div id="detail">
-  <div class="bg-anim" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="bg-photo" aria-hidden="true"></div>
+  <div class="bg-fog" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
   <div class="d-wrap">
     <button class="btn-back" id="btnBack">‹ Volver</button>
     <div class="d-name" id="dName"></div>
@@ -410,7 +421,8 @@
 </div>
 
 <div id="compare">
-  <div class="bg-anim" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="bg-photo" aria-hidden="true"></div>
+  <div class="bg-fog" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
   <div class="d-wrap">
     <button class="btn-back" id="btnCmpBack">‹ Volver</button>
     <div class="d-name">Comparador</div>
