@@ -17,8 +17,8 @@
  "meta_rule": "Selección meta = tasa de elección de Warzone ≥ 1% según CODMunity. La selección vive en meta_ids (canal), no en el código: la app la compone desde su biblioteca interna sin reinstalar.",
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
- "updated_at": "2026-12-01",
- "version": 3,
+ "updated_at": "2026-12-02",
+ "version": 4,
  "weapons": [
   {
    "attachments": [
@@ -312,7 +312,7 @@
    "model": "models/axion.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR sin culata, como la Axion de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Axion",
-   "pick_rate": "1.4%",
+   "pick_rate": "1.7%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -388,7 +388,7 @@
    "model": "models/patriot.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR con tambor de 50, como la Patriot XMR de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Patriot XMR",
-   "pick_rate": "1.6%",
+   "pick_rate": "1.7%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -464,7 +464,7 @@
    "model": "models/oden.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup pesado tipo Oden, con su supresor grande pegado al cañón) y su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Oden",
-   "pick_rate": "1.6%",
+   "pick_rate": "1.5%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -540,7 +540,7 @@
    "model": "models/han86.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR con cargador extendido de 45 y supresor, como la Han 86 de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Han 86",
-   "pick_rate": "4.4%",
+   "pick_rate": "4.3%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -917,7 +917,7 @@
    "model": "models/striga.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil compacto con tambor de 50 y supresor largo, como la WZ.55 Striga de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "WZ.55 Striga",
-   "pick_rate": "17.7%",
+   "pick_rate": "18.7%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
