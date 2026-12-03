@@ -16,7 +16,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-03",
- "version": 7,
+ "version": 8,
  "weapons": [
   {
    "attachments": [
@@ -764,7 +764,7 @@
    "model": "models/vel46.glb",
    "model_note": "Modelo 3D de su contraparte real exacta (MP7), con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "VEL 46",
-   "pick_rate": "2.6%",
+   "pick_rate": "2.3%",
    "role": "Apoyo de francotirador",
    "section": "smg",
    "stats": {
@@ -895,13 +895,13 @@
     },
     {
      "fit": "aproximado",
-     "icon": "https://assets.codmunity.gg/optimized/exp_calvary_ii_stock_mw4_icon.webp",
-     "name": "EXP Calvary II Stock",
+     "icon": "https://assets.codmunity.gg/optimized/wire_stock_mw4_icon.webp",
+     "name": "Wire Stock",
      "type": "Stock",
      "type_es": "Culata"
     }
    ],
-   "build_code": "S04-AUXZ6-DTWY1-1",
+   "build_code": "S04-AUXZ6-DU1Q1-1",
    "camo": {
     "accent": "#8affd1",
     "base": "#04231f",
@@ -914,8 +914,8 @@
    "model": "models/striga.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil compacto con tambor de 50 y supresor largo, como la WZ.55 Striga de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "WZ.55 Striga",
-   "pick_rate": "8.2%",
-   "role": "Apoyo de francotirador",
+   "pick_rate": "7.2%",
+   "role": "Corto alcance",
    "section": "smg",
    "stats": {
     "ads_speed": "161 ms",
@@ -923,7 +923,7 @@
     "ease_score": "2.5/10",
     "fire_rate": "651 rpm",
     "hitscan_range": "24 m",
-    "loadout_ease_score": "8.2/10",
+    "loadout_ease_score": "6.9/10",
     "loadout_ttk": {
      "ttk_0_10 m": "617 ms",
      "ttk_10_40 m": "777 ms",
