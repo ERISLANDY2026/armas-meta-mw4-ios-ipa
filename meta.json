@@ -16,7 +16,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-03",
- "version": 5,
+ "version": 6,
  "weapons": [
   {
    "attachments": [
@@ -717,31 +717,31 @@
    "attachments": [
     {
      "fit": "aproximado",
-     "icon": "icons/ta_tacpro_56_mw4_icon.webp",
-     "name": "TA TacPro-56",
+     "icon": "https://assets.codmunity.gg/optimized/xrk_herder_40_mw4_icon.webp",
+     "name": "XRK Herder 40",
      "type": "Muzzle",
      "type_es": "Boca de cañón"
     },
     {
      "fit": "aproximado",
-     "icon": "icons/rv_b_v2_barrel_mw4_icon.webp",
-     "name": "RV-B v2 Barrel",
+     "icon": "https://assets.codmunity.gg/optimized/vb_46_series_11_mw4_icon.webp",
+     "name": "VB-46 Series 11",
      "type": "Barrel",
      "type_es": "Cañón"
     },
     {
      "fit": "aproximado",
-     "icon": "icons/fss_fireline_grip_mw4_icon.webp",
-     "name": "FSS Fireline Grip",
-     "type": "Underbarrel",
-     "type_es": "Acople inferior"
+     "icon": "https://assets.codmunity.gg/optimized/60_round_drum_mw4_icon.webp",
+     "name": "60 Round Drum",
+     "type": "Magazine",
+     "type_es": "Cargador"
     },
     {
      "fit": "aproximado",
-     "icon": "icons/exp_u_turn_stock_mw4_icon.webp",
-     "name": "EXP U-Turn Stock",
-     "type": "Stock",
-     "type_es": "Culata"
+     "icon": "https://assets.codmunity.gg/optimized/v46_r_skel_grip_mw4_icon.webp",
+     "name": "V46 R-Skel Grip",
+     "type": "Rear Grip",
+     "type_es": "Empuñadura trasera"
     },
     {
      "fit": "interno",
@@ -751,7 +751,7 @@
      "type_es": "Munición"
     }
    ],
-   "build_code": "S03-3K9Y5-L7T46-8711",
+   "build_code": "S03-3K9Y5-K3HJT-KW11",
    "camo": {
     "accent": "#a9d6ff",
     "base": "#0b1e2b",
@@ -764,20 +764,20 @@
    "model": "models/vel46.glb",
    "model_note": "Modelo 3D de su contraparte real exacta (MP7), con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "VEL 46",
-   "pick_rate": "2.1%",
-   "role": "Corto alcance",
+   "pick_rate": "2.6%",
+   "role": "Apoyo de francotirador",
    "section": "smg",
    "stats": {
     "ads_speed": "185 ms",
     "bullet_velocity": "565 m/s",
     "ease_score": "5.9/10",
     "fire_rate": "952 rpm",
-    "loadout_ease_score": "7.4/10",
+    "loadout_ease_score": "7.7/10",
     "loadout_ttk": {
      "ttk_0_10 m": "567 ms",
-     "ttk_10_40 m": "808 ms",
-     "ttk_40_80 m": "921 ms",
-     "ttk_80_120 m": "980 ms"
+     "ttk_10_40 m": "775 ms",
+     "ttk_40_80 m": "909 ms",
+     "ttk_80_120 m": "961 ms"
     },
     "mag_size": "40",
     "reload_speed": "2633 ms",
@@ -839,7 +839,7 @@
    "model": "models/iso.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros (subfusil tipo SIG MPX) con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "ISO Nightshade",
-   "pick_rate": "2.9%",
+   "pick_rate": "2.4%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -894,14 +894,14 @@
      "type_es": "Cargador"
     },
     {
-     "fit": "interno",
-     "icon": "icons/wire_stock_mw4_icon.webp",
-     "name": "Wire Stock",
+     "fit": "aproximado",
+     "icon": "https://assets.codmunity.gg/optimized/exp_calvary_ii_stock_mw4_icon.webp",
+     "name": "EXP Calvary II Stock",
      "type": "Stock",
      "type_es": "Culata"
     }
    ],
-   "build_code": "S04-AUXZ6-DU1Q1-1",
+   "build_code": "S04-AUXZ6-DTWY1-1",
    "camo": {
     "accent": "#8affd1",
     "base": "#04231f",
@@ -914,8 +914,8 @@
    "model": "models/striga.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil compacto con tambor de 50 y supresor largo, como la WZ.55 Striga de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "WZ.55 Striga",
-   "pick_rate": "9.5%",
-   "role": "Corto alcance",
+   "pick_rate": "8.3%",
+   "role": "Apoyo de francotirador",
    "section": "smg",
    "stats": {
     "ads_speed": "161 ms",
@@ -923,7 +923,7 @@
     "ease_score": "2.5/10",
     "fire_rate": "651 rpm",
     "hitscan_range": "24 m",
-    "loadout_ease_score": "6.9/10",
+    "loadout_ease_score": "8.2/10",
     "loadout_ttk": {
      "ttk_0_10 m": "617 ms",
      "ttk_10_40 m": "777 ms",
@@ -990,7 +990,7 @@
    "model": "models/csg35.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup con asa de transporte, como la CSG-35 de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "CSG-35",
-   "pick_rate": "5.4%",
+   "pick_rate": "5.9%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -1066,7 +1066,7 @@
    "model": "models/nyx.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil bullpup futurista con supresor integrado, como la X-58 Nyx de la referencia) con su clase montada. Recreación fiel, no es el modelo del juego.",
    "name": "X-58 Nyx",
-   "pick_rate": "1.8%",
+   "pick_rate": "1.6%",
    "role": "Apoyo de francotirador",
    "section": "smg",
    "stats": {
@@ -1141,7 +1141,7 @@
    "model": "models/ppsh.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (la PPSh-41 modernizada de la referencia: caja táctica, compensador y cargador largo) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "PPSh-41",
-   "pick_rate": "1.6%",
+   "pick_rate": "2%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
