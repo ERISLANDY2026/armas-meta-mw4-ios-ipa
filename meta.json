@@ -16,7 +16,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-03",
- "version": 6,
+ "version": 7,
  "weapons": [
   {
    "attachments": [
@@ -772,7 +772,7 @@
     "bullet_velocity": "565 m/s",
     "ease_score": "5.9/10",
     "fire_rate": "952 rpm",
-    "loadout_ease_score": "7.7/10",
+    "loadout_ease_score": "7.9/10",
     "loadout_ttk": {
      "ttk_0_10 m": "567 ms",
      "ttk_10_40 m": "775 ms",
@@ -914,7 +914,7 @@
    "model": "models/striga.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil compacto con tambor de 50 y supresor largo, como la WZ.55 Striga de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "WZ.55 Striga",
-   "pick_rate": "8.3%",
+   "pick_rate": "8.2%",
    "role": "Apoyo de francotirador",
    "section": "smg",
    "stats": {
@@ -990,7 +990,7 @@
    "model": "models/csg35.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup con asa de transporte, como la CSG-35 de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "CSG-35",
-   "pick_rate": "5.9%",
+   "pick_rate": "6%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -999,7 +999,7 @@
     "ease_score": "4.1/10",
     "fire_rate": "1200 rpm",
     "hitscan_range": "27 m",
-    "loadout_ease_score": "5.5/10",
+    "loadout_ease_score": "5.6/10",
     "loadout_ttk": {
      "ttk_0_10 m": "550 ms",
      "ttk_10_40 m": "700 ms",
@@ -1094,15 +1094,8 @@
    "attachments": [
     {
      "fit": "aproximado",
-     "icon": "icons/zlr_type_c_mw4_icon.webp",
-     "name": "ZLR Type C",
-     "type": "Optic",
-     "type_es": "Mira"
-    },
-    {
-     "fit": "aproximado",
-     "icon": "icons/full_port_comp_mw4_icon.webp",
-     "name": "Full Port Comp",
+     "icon": "https://assets.codmunity.gg/optimized/ftac_silent_recon_mw4_icon.webp",
+     "name": "FTAC Silent Recon",
      "type": "Muzzle",
      "type_es": "Boca de cañón"
     },
@@ -1126,9 +1119,16 @@
      "name": "MT-L5 Jinhwa",
      "type": "Stock",
      "type_es": "Culata"
+    },
+    {
+     "fit": "aproximado",
+     "icon": "https://assets.codmunity.gg/optimized/schlager_visiv_5_mw4_icon.webp",
+     "name": "Schlager Visiv-5",
+     "type": "Laser",
+     "type_es": "Láser"
     }
    ],
-   "build_code": "S05-AUXZ4-TF8B1-1",
+   "build_code": "S05-3LZ4W-1YY11",
    "camo": {
     "accent": "#5ff7c8",
     "base": "#03231a",
@@ -1149,12 +1149,12 @@
     "bullet_velocity": "550 m/s",
     "ease_score": "5.7/10",
     "fire_rate": "1110 rpm",
-    "loadout_ease_score": "8.1/10",
+    "loadout_ease_score": "7.7/10",
     "loadout_ttk": {
      "ttk_0_10 m": "578 ms",
-     "ttk_10_40 m": "773 ms",
-     "ttk_40_80 m": "899 ms",
-     "ttk_80_120 m": "966 ms"
+     "ttk_10_40 m": "746 ms",
+     "ttk_40_80 m": "888 ms",
+     "ttk_80_120 m": "948 ms"
     },
     "mag_size": "71",
     "reload_speed": "3900 ms",
