@@ -2,7 +2,6 @@
  "library_version": "1.3",
  "meta_ids": [
   "osprey",
-  "hyeon",
   "axion",
   "patriot",
   "han86",
@@ -10,13 +9,14 @@
   "iso",
   "striga",
   "csg35",
-  "nyx"
+  "nyx",
+  "ppsh"
  ],
  "meta_rule": "Selección meta = tasa de elección de Warzone ≥ 1% según CODMunity. La selección vive en meta_ids (canal), no en el código: la app la compone desde su biblioteca interna sin reinstalar.",
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
- "updated_at": "2026-12-02",
- "version": 4,
+ "updated_at": "2026-12-03",
+ "version": 5,
  "weapons": [
   {
    "attachments": [
@@ -69,7 +69,7 @@
    "model": "models/osprey.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros desde la referencia real del arma, con la clase meta montada y el silenciador pegado y alineado al cañón. Recreación, no es el modelo del juego.",
    "name": "Cronen Osprey",
-   "pick_rate": "9.8%",
+   "pick_rate": "5.6%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -77,7 +77,7 @@
     "bullet_velocity": "870 m/s",
     "ease_score": "5.8/10",
     "fire_rate": "882 rpm",
-    "loadout_ease_score": "9.7/10",
+    "loadout_ease_score": "9.8/10",
     "loadout_ttk": {
      "ttk_0_10 m": "612 ms",
      "ttk_10_40 m": "612 ms",
@@ -151,7 +151,7 @@
    "model": "models/hyeon.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros (bullpup tipo AUG: cargador tras la empuñadura, como la Hyeon Burst) con la clase meta montada y el silenciador pegado al cañón. Recreación, no es el modelo del juego.",
    "name": "Hyeon Burst",
-   "pick_rate": "1.5%",
+   "pick_rate": "0.9%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -159,7 +159,7 @@
     "bullet_velocity": "930 m/s",
     "ease_score": "3.3/10",
     "fire_rate": "513 rpm",
-    "loadout_ease_score": "6.6/10",
+    "loadout_ease_score": "6.8/10",
     "loadout_ttk": {
      "ttk_0_10 m": "649 ms",
      "ttk_10_40 m": "649 ms",
@@ -233,7 +233,7 @@
    "model": "models/m4.glb",
    "model_note": "Modelo 3D de su contraparte real exacta (M4A1), con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "M4",
-   "pick_rate": "0.7%",
+   "pick_rate": "0.4%",
    "role": "Apoyo de francotirador",
    "section": "ar",
    "stats": {
@@ -242,7 +242,7 @@
     "ease_score": "5.5/10",
     "fire_rate": "811 rpm",
     "hitscan_range": "45 m",
-    "loadout_ease_score": "3.7/10",
+    "loadout_ease_score": "3.8/10",
     "loadout_ttk": {
      "ttk_0_10 m": "602 ms",
      "ttk_10_40 m": "725 ms",
@@ -262,8 +262,8 @@
    "attachments": [
     {
      "fit": "aproximado",
-     "icon": "https://assets.codmunity.gg/optimized/locus_px3_canted_mw4_icon.webp",
-     "name": "Locus PX3 Canted",
+     "icon": "https://assets.codmunity.gg/optimized/cronen_r808_mw4_icon.webp",
+     "name": "Cronen R808",
      "type": "Optic",
      "type_es": "Mira"
     },
@@ -290,13 +290,13 @@
     },
     {
      "fit": "aproximado",
-     "icon": "icons/40_round_mag_mw4_icon.webp",
-     "name": "40 Round Mag",
+     "icon": "https://assets.codmunity.gg/optimized/100_round_drum_mw4_icon.webp",
+     "name": "100 Round Drum",
      "type": "Magazine",
      "type_es": "Cargador"
     }
    ],
-   "build_code": "A04-2TKF8-24ZCW-11",
+   "build_code": "A04-26ETA-CNC6B-11",
    "camo": {
     "accent": "#f72fd7",
     "base": "#160a2e",
@@ -309,7 +309,7 @@
    "model": "models/axion.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR sin culata, como la Axion de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Axion",
-   "pick_rate": "14.3%",
+   "pick_rate": "25.3%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -318,7 +318,7 @@
     "ease_score": "6.5/10",
     "fire_rate": "706 rpm",
     "hitscan_range": "45 m",
-    "loadout_ease_score": "9.9/10",
+    "loadout_ease_score": "9.2/10",
     "loadout_ttk": {
      "ttk_0_10 m": "595 ms",
      "ttk_10_40 m": "595 ms",
@@ -385,7 +385,7 @@
    "model": "models/patriot.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR con tambor de 50, como la Patriot XMR de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Patriot XMR",
-   "pick_rate": "2.2%",
+   "pick_rate": "2.7%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -394,7 +394,7 @@
     "ease_score": "4.1/10",
     "fire_rate": "645 rpm",
     "hitscan_range": "46 m",
-    "loadout_ease_score": "8.8/10",
+    "loadout_ease_score": "8.9/10",
     "loadout_ttk": {
      "ttk_0_10 m": "558 ms",
      "ttk_10_40 m": "558 ms",
@@ -461,7 +461,7 @@
    "model": "models/oden.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup pesado tipo Oden, con su supresor grande pegado al cañón) y su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Oden",
-   "pick_rate": "0.9%",
+   "pick_rate": "0.5%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -537,16 +537,16 @@
    "model": "models/han86.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR con cargador extendido de 45 y supresor, como la Han 86 de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Han 86",
-   "pick_rate": "3.2%",
+   "pick_rate": "2.4%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
     "ads_speed": "240 ms",
     "bullet_velocity": "900 m/s",
-    "ease_score": "5.7/10",
+    "ease_score": "5.8/10",
     "fire_rate": "741 rpm",
     "hitscan_range": "45 m",
-    "loadout_ease_score": "8.8/10",
+    "loadout_ease_score": "8.9/10",
     "loadout_ttk": {
      "ttk_0_10 m": "648 ms",
      "ttk_10_40 m": "648 ms",
@@ -613,7 +613,7 @@
    "model": "models/kastov.glb",
    "model_note": "Modelo 3D reconstruido por nosotros con la silueta AK de la Kastov 762 (cargador curvo, tubo de gases, culata moderna) y su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Kastov 762",
-   "pick_rate": "0.4%",
+   "pick_rate": "0.2%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -697,7 +697,7 @@
     "bullet_velocity": "910 m/s",
     "ease_score": "4.9/10",
     "fire_rate": "674 rpm",
-    "loadout_ease_score": "7.7/10",
+    "loadout_ease_score": "7.6/10",
     "loadout_ttk": {
      "ttk_0_10 m": "668 ms",
      "ttk_10_40 m": "668 ms",
@@ -764,7 +764,7 @@
    "model": "models/vel46.glb",
    "model_note": "Modelo 3D de su contraparte real exacta (MP7), con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "VEL 46",
-   "pick_rate": "1.8%",
+   "pick_rate": "2.1%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -839,7 +839,7 @@
    "model": "models/iso.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros (subfusil tipo SIG MPX) con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "ISO Nightshade",
-   "pick_rate": "5.5%",
+   "pick_rate": "2.9%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -914,7 +914,7 @@
    "model": "models/striga.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil compacto con tambor de 50 y supresor largo, como la WZ.55 Striga de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "WZ.55 Striga",
-   "pick_rate": "14.2%",
+   "pick_rate": "9.5%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -990,7 +990,7 @@
    "model": "models/csg35.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup con asa de transporte, como la CSG-35 de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "CSG-35",
-   "pick_rate": "3.5%",
+   "pick_rate": "5.4%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -1066,7 +1066,7 @@
    "model": "models/nyx.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil bullpup futurista con supresor integrado, como la X-58 Nyx de la referencia) con su clase montada. Recreación fiel, no es el modelo del juego.",
    "name": "X-58 Nyx",
-   "pick_rate": "2.6%",
+   "pick_rate": "1.8%",
    "role": "Apoyo de francotirador",
    "section": "smg",
    "stats": {
@@ -1141,7 +1141,7 @@
    "model": "models/ppsh.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (la PPSh-41 modernizada de la referencia: caja táctica, compensador y cargador largo) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "PPSh-41",
-   "pick_rate": "0.5%",
+   "pick_rate": "1.6%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
