@@ -5,7 +5,6 @@
   "axion",
   "patriot",
   "han86",
-  "vel46",
   "iso",
   "striga",
   "csg35",
@@ -16,7 +15,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-04",
- "version": 10,
+ "version": 11,
  "weapons": [
   {
    "attachments": [
@@ -69,7 +68,7 @@
    "model": "models/osprey.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros desde la referencia real del arma, con la clase meta montada y el silenciador pegado y alineado al cañón. Recreación, no es el modelo del juego.",
    "name": "Cronen Osprey",
-   "pick_rate": "3%",
+   "pick_rate": "2.6%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -309,7 +308,7 @@
    "model": "models/axion.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR sin culata, como la Axion de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Axion",
-   "pick_rate": "26.8%",
+   "pick_rate": "25%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -385,7 +384,7 @@
    "model": "models/patriot.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR con tambor de 50, como la Patriot XMR de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Patriot XMR",
-   "pick_rate": "3.2%",
+   "pick_rate": "3.3%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -461,7 +460,7 @@
    "model": "models/oden.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup pesado tipo Oden, con su supresor grande pegado al cañón) y su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Oden",
-   "pick_rate": "0.4%",
+   "pick_rate": "0.5%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -764,7 +763,7 @@
    "model": "models/vel46.glb",
    "model_note": "Modelo 3D de su contraparte real exacta (MP7), con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "VEL 46",
-   "pick_rate": "2.3%",
+   "pick_rate": "0.5%",
    "role": "Apoyo de francotirador",
    "section": "smg",
    "stats": {
@@ -845,9 +844,9 @@
    "stats": {
     "ads_speed": "185 ms",
     "bullet_velocity": "530 m/s",
-    "ease_score": "8.3/10",
+    "ease_score": "8.4/10",
     "fire_rate": "923 rpm",
-    "loadout_ease_score": "7.1/10",
+    "loadout_ease_score": "7.2/10",
     "loadout_ttk": {
      "ttk_0_10 m": "585 ms",
      "ttk_10_40 m": "788 ms",
@@ -914,16 +913,16 @@
    "model": "models/striga.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil compacto con tambor de 50 y supresor largo, como la WZ.55 Striga de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "WZ.55 Striga",
-   "pick_rate": "7.2%",
+   "pick_rate": "5.9%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
     "ads_speed": "161 ms",
     "bullet_velocity": "480 m/s",
-    "ease_score": "2.5/10",
+    "ease_score": "2.4/10",
     "fire_rate": "651 rpm",
     "hitscan_range": "24 m",
-    "loadout_ease_score": "6.9/10",
+    "loadout_ease_score": "6.8/10",
     "loadout_ttk": {
      "ttk_0_10 m": "617 ms",
      "ttk_10_40 m": "777 ms",
@@ -943,8 +942,8 @@
    "attachments": [
     {
      "fit": "aproximado",
-     "icon": "icons/rtr_8_pro_mw4_icon.webp",
-     "name": "RTR-8 Pro",
+     "icon": "https://assets.codmunity.gg/optimized/nil_rise_90_comp_mw4_icon.webp",
+     "name": "NIL-RISE 90 Comp",
      "type": "Muzzle",
      "type_es": "Boca de cañón"
     },
@@ -970,14 +969,14 @@
      "type_es": "Culata"
     },
     {
-     "fit": "interno",
-     "icon": "icons/ammunition_mw4_icon.webp",
-     "name": "9mm Parabellum High Velocity",
-     "type": "Ammunition",
-     "type_es": "Munición"
+     "fit": "aproximado",
+     "icon": "https://assets.codmunity.gg/optimized/sz_gen_6_peq_mw4_icon.webp",
+     "name": "SZ Gen.6 PEQ",
+     "type": "Laser",
+     "type_es": "Láser"
     }
    ],
-   "build_code": "S01-32TJW-V12UW-B511",
+   "build_code": "S01-3MBW3-4W911",
    "camo": {
     "accent": "#ff5d8f",
     "base": "#24052b",
@@ -990,7 +989,7 @@
    "model": "models/csg35.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup con asa de transporte, como la CSG-35 de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "CSG-35",
-   "pick_rate": "5.5%",
+   "pick_rate": "6.4%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -999,12 +998,12 @@
     "ease_score": "4.1/10",
     "fire_rate": "1200 rpm",
     "hitscan_range": "27 m",
-    "loadout_ease_score": "5.6/10",
+    "loadout_ease_score": "5.5/10",
     "loadout_ttk": {
      "ttk_0_10 m": "550 ms",
-     "ttk_10_40 m": "700 ms",
-     "ttk_40_80 m": "793 ms",
-     "ttk_80_120 m": "854 ms"
+     "ttk_10_40 m": "704 ms",
+     "ttk_40_80 m": "811 ms",
+     "ttk_80_120 m": "885 ms"
     },
     "mag_size": "28",
     "reload_speed": "2700 ms",
@@ -1141,15 +1140,15 @@
    "model": "models/ppsh.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (la PPSh-41 modernizada de la referencia: caja táctica, compensador y cargador largo) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "PPSh-41",
-   "pick_rate": "6.6%",
+   "pick_rate": "6.9%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
     "ads_speed": "200 ms",
     "bullet_velocity": "550 m/s",
-    "ease_score": "5.7/10",
+    "ease_score": "5.6/10",
     "fire_rate": "1110 rpm",
-    "loadout_ease_score": "7.7/10",
+    "loadout_ease_score": "7.8/10",
     "loadout_ttk": {
      "ttk_0_10 m": "578 ms",
      "ttk_10_40 m": "746 ms",
