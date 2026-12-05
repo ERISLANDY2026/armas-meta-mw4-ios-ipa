@@ -15,7 +15,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-05",
- "version": 12,
+ "version": 13,
  "weapons": [
   {
    "attachments": [
@@ -763,7 +763,7 @@
    "model": "models/vel46.glb",
    "model_note": "Modelo 3D de su contraparte real exacta (MP7), con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "VEL 46",
-   "pick_rate": "0.5%",
+   "pick_rate": "0.4%",
    "role": "Apoyo de francotirador",
    "section": "smg",
    "stats": {
