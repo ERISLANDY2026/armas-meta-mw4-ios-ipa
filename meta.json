@@ -14,8 +14,8 @@
  "meta_rule": "Selección meta = tasa de elección de Warzone ≥ 1% según CODMunity. La selección vive en meta_ids (canal), no en el código: la app la compone desde su biblioteca interna sin reinstalar.",
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
- "updated_at": "2026-12-04",
- "version": 11,
+ "updated_at": "2026-12-05",
+ "version": 12,
  "weapons": [
   {
    "attachments": [
@@ -150,7 +150,7 @@
    "model": "models/hyeon.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros (bullpup tipo AUG: cargador tras la empuñadura, como la Hyeon Burst) con la clase meta montada y el silenciador pegado al cañón. Recreación, no es el modelo del juego.",
    "name": "Hyeon Burst",
-   "pick_rate": "0.8%",
+   "pick_rate": "0.9%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -308,7 +308,7 @@
    "model": "models/axion.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR sin culata, como la Axion de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Axion",
-   "pick_rate": "25%",
+   "pick_rate": "23.8%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -536,7 +536,7 @@
    "model": "models/han86.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR con cargador extendido de 45 y supresor, como la Han 86 de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Han 86",
-   "pick_rate": "2.2%",
+   "pick_rate": "2.9%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -913,7 +913,7 @@
    "model": "models/striga.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil compacto con tambor de 50 y supresor largo, como la WZ.55 Striga de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "WZ.55 Striga",
-   "pick_rate": "5.9%",
+   "pick_rate": "4.3%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -989,7 +989,7 @@
    "model": "models/csg35.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup con asa de transporte, como la CSG-35 de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "CSG-35",
-   "pick_rate": "6.4%",
+   "pick_rate": "10.2%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
