@@ -21,7 +21,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-10",
- "version": 26,
+ "version": 27,
  "weapons": [
   {
    "attachments": [
@@ -238,7 +238,7 @@
    "model": "models/m4.glb",
    "model_note": "Modelo 3D de su contraparte real exacta (M4A1), con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "M4",
-   "pick_rate": "4.8%",
+   "pick_rate": "4.7%",
    "role": "Apoyo de francotirador",
    "section": "ar",
    "stats": {
@@ -542,7 +542,7 @@
    "model": "models/han86.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR con cargador extendido de 45 y supresor, como la Han 86 de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Han 86",
-   "pick_rate": "4.1%",
+   "pick_rate": "4%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -1146,7 +1146,7 @@
    "model": "models/ppsh.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (la PPSh-41 modernizada de la referencia: caja táctica, compensador y cargador largo) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "PPSh-41",
-   "pick_rate": "17.6%",
+   "pick_rate": "17.8%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
