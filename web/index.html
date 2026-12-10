@@ -191,6 +191,22 @@
   .btn-class{border:0;color:var(--txt);background:linear-gradient(170deg, rgba(52,72,108,.55), rgba(14,20,32,.65));
     box-shadow:inset 0 0 0 1px rgba(110,145,190,.4)}
   .btn-3d:active,.btn-class:active{transform:scale(.98)}
+  /* ===== v1.5 — «Meta actual»: la pareja Nº 1 lado a lado ===== */
+  .top-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .top-duo.single{grid-template-columns:1fr}
+  .top-card{margin-bottom:0}
+  .top-card .hero{aspect-ratio:1.9/1;cursor:pointer}
+  .top-card .body{padding:10px 11px 12px}
+  .top-tag{font-size:8.5px;font-weight:800;letter-spacing:.22em;color:var(--orange2);
+    text-transform:uppercase;text-shadow:0 0 10px rgba(255,140,26,.35);margin-bottom:4px}
+  .top-card .wname{font-size:16.5px;line-height:1.12}
+  .top-card .chips{gap:5px;margin-top:7px}
+  .top-card .chip{font-size:9px;padding:3px 8px;letter-spacing:.03em}
+  .top-card .code-row{margin-top:10px}
+  .top-card .code{font-size:11.5px;padding:8px 9px;letter-spacing:.01em}
+  .top-actions{display:flex;gap:6px;margin-top:8px}
+  .top-actions .btn-copy{padding:10px 11px;font-size:10.5px}
+  .top-open{flex:1;padding:10px 6px;font-size:12.5px}
   /* ---------- detalle ---------- */
   #detail{position:fixed;inset:0;z-index:40;display:none;overflow-y:auto;background:var(--bg)}
   #detail.open{display:block}

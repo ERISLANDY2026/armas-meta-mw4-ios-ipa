@@ -148,12 +148,67 @@
     return true;
   }
 
+  /* ---------------- «Meta actual» (v1.5) ----------------
+     Arriba de todo, la pareja Nº 1 del momento lado a lado: el
+     fusil de asalto meta y el subfusil meta con mayor tasa de
+     elección entre los que están en la selección meta vigente.
+     Se recalcula en CADA render() desde los datos vigentes
+     (semilla, caché local o canal): nada queda fijo en el código,
+     así que cuando el canal trae otro Nº 1, la pareja de arriba
+     cambia sola al aplicarse la actualización, sin reinstalar. */
+  function pickNum(v) {
+    var n = parseFloat(String(v == null ? '' : v).replace('%', '').replace(',', '.'));
+    return isNaN(n) ? -1 : n;
+  }
+  function topMeta(secKey) {
+    var best = null;
+    data.weapons.forEach(function (w) {
+      if (w.section !== secKey || !isMeta(w)) return;
+      if (!best || pickNum(w.pick_rate) > pickNum(best.pick_rate)) best = w;
+    });
+    return best;
+  }
+  function topCard(w, secKey) {
+    var secLabel = secKey === 'ar' ? 'Fusil de asalto' : 'Subfusil';
+    return '<article class="card top-card">' +
+      '<div class="hero" data-open="' + w.id + '"><img src="' + dispImg(w) + '" alt="' + w.name + '"></div>' +
+      '<div class="body">' +
+        '<div class="top-tag">' + secLabel + ' · Nº 1</div>' +
+        '<div class="wname">' + w.name + '</div>' +
+        '<div class="chips">' +
+          '<span class="chip hot">' + w.role + '</span>' +
+          '<span class="chip">Elección <b>' + w.pick_rate + '</b></span>' +
+        '</div>' +
+        '<div class="code-row">' +
+          '<div class="code">' + w.build_code + '</div>' +
+        '</div>' +
+        '<div class="top-actions">' +
+          '<button class="btn-copy" data-copy="' + w.build_code + '">Copiar</button>' +
+          '<button class="btn-class top-open" data-open="' + w.id + '">Ver ficha</button>' +
+        '</div>' +
+      '</div></article>';
+  }
+
   function render() {
     cmpFilled = false; // los selectores del comparador se rellenan con los datos vigentes
     $('sourceLine').innerHTML =
       'Fuente: <b style="color:var(--txt)">CODMunity</b> · Datos del meta: ' +
       (data.updated_at || '—') + '<br>Las clases de abajo son las de Warzone.';
     var html = '';
+    // «Meta actual»: la pareja Nº 1 (AR + SMG) arriba de todo,
+    // lado a lado, sin tener que bajar a buscarla en las secciones.
+    var topPair = [];
+    SECTIONS.forEach(function (sec) {
+      var tw = topMeta(sec.key);
+      if (tw) topPair.push({ key: sec.key, w: tw });
+    });
+    if (topPair.length) {
+      html += '<div class="section-head"><div class="bar"></div><h2>Meta actual</h2>' +
+              '<div class="count">Nº 1 de cada clase</div></div>';
+      html += '<div class="top-duo' + (topPair.length === 1 ? ' single' : '') + '">';
+      topPair.forEach(function (p) { html += topCard(p.w, p.key); });
+      html += '</div>';
+    }
     SECTIONS.forEach(function (sec) {
       var ws = data.weapons.filter(function (w) { return w.section === sec.key && isMeta(w); });
       if (!ws.length) return;
