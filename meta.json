@@ -8,6 +8,7 @@
   "patriot",
   "han86",
   "kastov",
+  "squall",
   "vel46",
   "iso",
   "striga",
@@ -19,7 +20,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-11",
- "version": 29,
+ "version": 30,
  "weapons": [
   {
    "attachments": [
@@ -312,7 +313,7 @@
    "model": "models/axion.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (plataforma AR sin culata, como la Axion de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Axion",
-   "pick_rate": "18.7%",
+   "pick_rate": "18.4%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -616,7 +617,7 @@
    "model": "models/kastov.glb",
    "model_note": "Modelo 3D reconstruido por nosotros con la silueta AK de la Kastov 762 (cargador curvo, tubo de gases, culata moderna) y su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Kastov 762",
-   "pick_rate": "1.9%",
+   "pick_rate": "1.8%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -692,7 +693,7 @@
    "model": "models/squall.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup de combate, cargador tras la empuñadura, como la Cronen Squall de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Cronen Squall",
-   "pick_rate": "0.9%",
+   "pick_rate": "1%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -917,7 +918,7 @@
    "model": "models/striga.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil compacto con tambor de 50 y supresor largo, como la WZ.55 Striga de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "WZ.55 Striga",
-   "pick_rate": "2%",
+   "pick_rate": "1.9%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -993,7 +994,7 @@
    "model": "models/csg35.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup con asa de transporte, como la CSG-35 de la referencia) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "CSG-35",
-   "pick_rate": "17.4%",
+   "pick_rate": "18.9%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -1144,7 +1145,7 @@
    "model": "models/ppsh.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (la PPSh-41 modernizada de la referencia: caja táctica, compensador y cargador largo) con su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "PPSh-41",
-   "pick_rate": "15.2%",
+   "pick_rate": "14.5%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
