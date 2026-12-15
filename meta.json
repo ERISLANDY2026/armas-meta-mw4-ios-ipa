@@ -21,7 +21,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-15",
- "version": 36,
+ "version": 37,
  "weapons": [
   {
    "attachments": [
@@ -844,7 +844,7 @@
    "model": "models/iso.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros (subfusil tipo SIG MPX) con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "ISO Nightshade",
-   "pick_rate": "2.6%",
+   "pick_rate": "2.5%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
