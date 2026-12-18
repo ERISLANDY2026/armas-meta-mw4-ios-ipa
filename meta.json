@@ -21,7 +21,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-18",
- "version": 44,
+ "version": 45,
  "weapons": [
   {
    "attachments": [
@@ -156,7 +156,7 @@
    "model": "models/hyeon.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros (bullpup tipo AUG: cargador tras la empuñadura, como la Hyeon Burst) con la clase meta montada y el silenciador pegado al cañón. Recreación, no es el modelo del juego.",
    "name": "Hyeon Burst",
-   "pick_rate": "1.2%",
+   "pick_rate": "1.4%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -466,7 +466,7 @@
    "model": "models/oden.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (bullpup pesado tipo Oden, con su supresor grande pegado al cañón) y su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Oden",
-   "pick_rate": "1%",
+   "pick_rate": "1.6%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
