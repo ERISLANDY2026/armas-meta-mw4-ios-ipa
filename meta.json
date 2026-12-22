@@ -20,7 +20,7 @@
  "source": "CODMunity (estadísticas y tasa de elección reales) — tier list MW4 actualizada el 24/11/2026; clases de Warzone n.º 1 capturadas de la página de cada arma el 01/12/2026. Activision no publica un meta oficial; sus notas de parche en callofduty.com se usan como contraste.",
  "source_url": "https://codmunity.gg/tier-list/mw4",
  "updated_at": "2026-12-22",
- "version": 55,
+ "version": 56,
  "weapons": [
   {
    "attachments": [
@@ -149,7 +149,7 @@
    "model": "models/hyeon.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros (bullpup tipo AUG: cargador tras la empuñadura, como la Hyeon Burst) con la clase meta montada y el silenciador pegado al cañón. Recreación, no es el modelo del juego.",
    "name": "Hyeon Burst",
-   "pick_rate": "1.3%",
+   "pick_rate": "1.2%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -575,7 +575,7 @@
    "model": "models/kastov.glb",
    "model_note": "Modelo 3D reconstruido por nosotros con la silueta AK de la Kastov 762 (cargador curvo, tubo de gases, culata moderna) y su clase meta montada. Recreación fiel, no es el modelo del juego.",
    "name": "Kastov 762",
-   "pick_rate": "2.2%",
+   "pick_rate": "2.4%",
    "role": "Largo alcance",
    "section": "ar",
    "stats": {
@@ -783,7 +783,7 @@
    "model": "models/iso.glb",
    "model_note": "Modelo 3D reconstruido fielmente por nosotros (subfusil tipo SIG MPX) con la clase meta montada. Recreación, no es el modelo del juego.",
    "name": "ISO Nightshade",
-   "pick_rate": "2.5%",
+   "pick_rate": "2.7%",
    "role": "Corto alcance",
    "section": "smg",
    "stats": {
@@ -992,7 +992,7 @@
    "model": "models/nyx.glb",
    "model_note": "Modelo 3D reconstruido por nosotros (subfusil bullpup futurista con supresor integrado, como la X-58 Nyx de la referencia) con su clase montada. Recreación fiel, no es el modelo del juego.",
    "name": "X-58 Nyx",
-   "pick_rate": "2.9%",
+   "pick_rate": "2.5%",
    "role": "Apoyo de francotirador",
    "section": "smg",
    "stats": {
